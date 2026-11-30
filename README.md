@@ -1,1 +1,79 @@
-# ciel
+# RACIEL VIP
+
+Situs katalog paket bot WhatsApp, script, dan panel (tampilan Raciel VIP: gerbang 3D). Situs menggunakan HTML/CSS/JavaScript, esbuild untuk modul login, Netlify Identity untuk akun, dan Netlify Functions untuk pembayaran dan integrasi WhatsApp.
+
+## Pengembangan lokal
+
+1. Gunakan Node.js 22 atau yang lebih baru dan jalankan `npm ci`.
+2. Jalankan `npm run cek` untuk memeriksa kelengkapan fungsi, aset, dan markup login.
+3. Jalankan `npm run build`, lalu `netlify dev --port 8889`. Uji login Identity pada deploy Netlify, bukan melalui server lokal.
+
+## Konfigurasi deploy
+
+Deploy lewat Git (push ke GitHub, lalu **Add new project > Import an existing project**) atau Netlify CLI (`npx netlify deploy --build --prod`). Jangan pakai seret-lepas (Netlify Drop): perintah build tidak dijalankan sehingga fungsi pembayaran, akun, dan React CH tidak berjalan semestinya.
+
+Setelah deploy pertama, aktifkan Identity di dashboard Netlify, isi variabel di bawah, lalu deploy ulang.
+
+Atur variabel berikut di Netlify dengan cakupan Functions. Jangan menyimpan nilainya di repositori.
+
+| Variabel | Kegunaan |
+| --- | --- |
+| `QIOSPAY_API_KEY` | API Key toko QiosPay (diawali `qp_live_`), dikirim lewat header `x-api-key`. |
+| `QIOSPAY_PRIVATE_KEY` | Private Key toko (`whsec_...`): verifikasi tanda tangan callback dan penandatanganan token status QRIS. |
+| `QIOSPAY_MERCHANT_CODE` | Opsional. Kode merchant; bila diisi, callback dari toko lain tidak di-acc. |
+| `FONNTE_TOKEN`, `ADMIN_WA` | Pengiriman bukti transfer dan notifikasi QRIS ke WhatsApp admin dan balasan otomatis ke pembeli melalui perangkat Fonnte. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Pengiriman screenshot bukti transfer ke Telegram admin (sendPhoto). Jika kosong, bukti dikirim lewat Fonnte seperti sebelumnya. |
+| `TELEGRAM_WEBHOOK_SECRET` | Opsional. Kata sandi acak untuk tombol Terima/Tolak bukti transfer (huruf, angka, `_`, `-`). |
+| `SITE_URL` | Alamat situs (contoh `https://nama-situs.netlify.app`, tanpa garis miring akhir). Dipakai untuk `callback_url` QiosPay. |
+| `IZZXD_APIKEY` | Kredensial React CH. |
+| `IZZXD_API_BASE` | Opsional, jika host API React CH berbeda dari bawaan. |
+| `PAIR_API_BASE`, `PAIR_APIKEY` | Alamat HTTPS dan kunci server bot untuk pairing otomatis (lihat bagian Pairing bot). |
+
+QiosPay memakai `https://my.qiospay.com/v1` (`POST /invoices` untuk tagihan, `GET /invoices/{id}` untuk status). Setiap tagihan dari situs menyertakan `callback_url` produksi secara otomatis. Isi juga kolom **Callback URL** di menu Toko & API Key QiosPay dengan alamat di bawah supaya tombol "Tes callback" (event `ping`) membalas 200:
+
+```text
+https://NAMA-SITUS-ANDA.netlify.app/.netlify/functions/qiospay-callback
+```
+
+### Auto acc
+
+Saat QiosPay mengirim `invoice.paid`, `qiospay-callback` melakukan ini:
+
+1. Memverifikasi header `X-QiosPay-Signature` (HMAC-SHA256 `t + "." + raw_body` dengan Private Key, selisih waktu maksimal 10 menit).
+2. Mengambil ulang tagihan lewat API QiosPay dan hanya memakai data itu, bukan isi callback.
+3. Mencocokkan: status `paid`, harga paket di `netlify/lib/katalog.mjs` sama dengan nominal tagihan, `total_amount` = nominal + kode unik, dan kode merchant bila `QIOSPAY_MERCHANT_CODE` diisi.
+4. Bila cocok: pesan "DITERIMA OTOMATIS" ke Telegram admin (cadangan: WhatsApp admin) dan pesan konfirmasi ke WhatsApp pembeli lewat Fonnte.
+5. Bila tidak cocok: pesan "PERLU CEK MANUAL" ke admin dan tidak ada balasan ke pembeli.
+
+Callback hanya dibalas 2xx setelah admin diberi tahu; bila gagal, QiosPay mengulang hingga 6 kali. Tagihan dengan `order_id` bukan buatan situs ini diabaikan. Belum ada penyimpanan status, jadi callback yang diulang setelah berhasil diproses dapat mengirim notifikasi dua kali. Membuka URL callback di browser bukan pengujian karena browser mengirim `GET`.
+
+Bukti transfer dikirim otomatis ke Telegram admin bila `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID` terisi. File harus berupa JPG, PNG, atau WebP berukuran kurang dari 4 MB. Jika pengiriman otomatis gagal, pembeli dapat membuka WhatsApp admin dan mengirim screenshot secara manual.
+
+Untuk tombol **Terima**/**Tolak**, isi `TELEGRAM_WEBHOOK_SECRET`, deploy ulang, lalu daftarkan webhook sekali:
+
+```text
+https://api.telegram.org/botTOKEN_BOT/setWebhook?url=https://NAMA-SITUS-ANDA.netlify.app/.netlify/functions/telegram-callback&secret_token=SECRET_ANDA&allowed_updates=["callback_query"]
+```
+
+Tombol hanya menandai pesan di Telegram dan menyiapkan balasan WhatsApp; tidak mengecek mutasi dan tidak mengirim pesan otomatis.
+
+Tombol login Google mengikuti pengaturan penyedia OAuth di Netlify Identity.
+
+Setelah deploy, gunakan lingkungan uji penyedia jika tersedia untuk mengecek login, pembuatan dan status QRIS, callback, bukti transfer, dan React CH. Pemeriksaan build tidak melakukan transaksi atau mengirim pesan.
+
+## Pairing bot
+
+Halaman Dashboard > Pairing bot memanggil `/.netlify/functions/pair` (wajib login). Sesi WhatsApp tidak bisa hidup di Netlify Functions, jadi fungsi ini meneruskan ke server bot milikmu lewat `PAIR_API_BASE`. Server bot harus menyediakan:
+
+- `POST {PAIR_API_BASE}/pair` dengan header `Authorization: Bearer PAIR_APIKEY` dan body `{"number":"6281234567890","mode":"code"|"qr","owner":"<id akun>"}`. Balasan `{"id":"abc","code":"ABCD1234","expires_in":120}` untuk mode `code`, atau `{"id":"abc","qr":"data:image/png;base64,...","expires_in":60}` untuk mode `qr`.
+- `GET {PAIR_API_BASE}/pair/{id}?owner=<id akun>` membalas `{"status":"waiting"|"connected"|"expired"}`. Pada mode `qr`, balasan status yang masih `waiting` boleh menyertakan `qr` terbaru (QR WhatsApp berganti tiap ±20 detik) dan halaman memperbarui gambarnya. Server bot wajib menolak `id` yang bukan milik `owner`.
+
+Server bot untuk kontrak ini sudah tersedia di repositori bot (`src/lib/sytx-pair-api.js`, lihat `PAIRING_WEB.md` di sana). `PAIR_API_BASE` boleh HTTPS (autentikasi Bearer) atau HTTP biasa (autentikasi HMAC; kunci tidak dikirim), dan `PAIR_APIKEY` harus sama dengan nilai di bot.
+
+Fungsi ini sendiri belum membatasi laju dan belum mengecek paket aktif; server bot (`sytx-pair-api.js`) menegakkan paket jadibot aktif, batas total, dan batas percobaan per akun.
+
+## Samurai dan efek pembuka
+
+- `public/samurai.svg` adalah samurai orisinal, dipasang di adegan 3D pada penghujung gerbang (billboard di `index.html`, blok `SAM`). Ia bergoyang pelan dan baru muncul saat teks langkah selesai.
+- Di akhir gulir, kamera digeser (`setViewOffset`) dan ukuran samurai dihitung ulang (`fitSam`) supaya seluruh badan sampai pedang berada di atas panel `#end`, tidak tertutup teks. Perhitungan diulang saat ukuran layar atau font berubah.
+- Animasi bercak darah (`<canvas id="bl">`) berjalan sekali setelah halaman selesai dimuat, lalu memudar. Pengguna dengan `prefers-reduced-motion` tidak melihatnya.

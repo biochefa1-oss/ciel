@@ -1,0 +1,16 @@
+{
+  "name": "racielvip",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/auth.js --bundle --format=esm --minify --target=es2019 --external:next/headers --outfile=public/auth.js",
+    "cek": "node netlify/cek.mjs"
+  },
+  "dependencies": {
+    "@netlify/functions": "^6.1.2",
+    "@netlify/identity": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

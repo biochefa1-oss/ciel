@@ -1,0 +1,7 @@
+node_modules/
+public/auth.js
+.netlify-cache/
+.netlify/assets/
+.netlify/state.json
+.env
+.env.*

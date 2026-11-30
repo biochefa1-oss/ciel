@@ -1,0 +1,13 @@
+[build]
+  command = "npm ci --include=dev --include=optional && npm run cek && npm run build"
+  publish = "public"
+
+[build.environment]
+  # Nomor admin memang tampil di halaman (link wa.me), bukan rahasia.
+  # SITE_URL dan IZZXD_API_BASE juga bukan rahasia (alamat publik).
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_WA,SITE_URL,IZZXD_API_BASE,QIOSPAY_MERCHANT_CODE"
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
