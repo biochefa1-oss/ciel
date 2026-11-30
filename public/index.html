@@ -147,8 +147,9 @@ VIP</span></h1></div></div>
 <div class="sel" id="isl" hidden><div><b id="in">-</b><span id="ip"></span></div><div class="wr"><button id="pq" class="bm" type="button">Bayar QRIS</button><a id="io" class="bm" href="#" target="_blank" rel="noopener">Pesan via WA</a></div></div></div></div>
 
 <div id="pr" class="ov" role="dialog" aria-modal="true" aria-label="Pairing bot WhatsApp"><div class="panel"><div class="hdr"><h2 class="dp">Pairing bot</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
-<p class="tg">Sambungkan nomor WhatsApp kamu ke bot. Perlu masuk akun dulu. Setelah kode dimasukkan, halaman ini otomatis memberi tahu kalau sudah tersambung.</p>
+<p class="tg">Sambungkan nomor WhatsApp kamu ke bot. Perlu masuk akun dan token dari pembelian paket Jadibot (1 hari pairing = 5 token; saldo tersisa dipakai otomatis, isi kolom token hanya saat menambah saldo). Setelah kode dimasukkan, halaman ini otomatis memberi tahu kalau sudah tersambung.</p>
 <input id="prn" class="fi" type="tel" inputmode="numeric" placeholder="Nomor WhatsApp, contoh 08123456789" autocomplete="tel">
+<input id="prt" class="fi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Token jadibot, contoh JB-ABCD-EFGH-JKMN-PQRS">
 <div class="wr"><button class="opt" id="prm1" type="button" aria-pressed="true">Kode pairing</button><button class="opt" id="prm2" type="button" aria-pressed="false">Scan QR</button></div>
 <div id="prr" hidden></div><p id="prs" class="tg" role="status" aria-live="polite"></p>
 <div class="wr"><button id="prg" class="btn p" type="button">Mulai pairing</button><button id="prc" class="btn" type="button" hidden>Batal</button></div></div></div>
@@ -317,7 +318,7 @@ cv.addEventListener("click",e=>{const h=pick(e);if(h){thunk();openOv("sh")}});
 var $=function(i){return document.getElementById(i)},WA="https://wa.me/6283177383862",rp=function(n){return"Rp"+n.toLocaleString("id-ID")};
 /* Harga harus sama dengan PRICE di netlify/functions/pay.mjs. */
 var S=[["Sewabot","Bot aktif di grup WhatsApp kamu selama masa sewa.",[["3 hari",5000],["7 hari",15000],["Permanen",40000,"Tidak perlu perpanjang"]]],
-["Jadibot","Bot berjalan lewat nomor WhatsApp kamu sendiri.",[["7 hari",15000],["Permanen",40000,"Tidak perlu perpanjang"]]],
+["Jadibot","Bot berjalan lewat nomor WhatsApp kamu sendiri.",[["1 hari",3000,"5 token"],["7 hari",15000,"35 token"],["30 hari",45000,"150 token"],["Permanen",40000,"Tanpa token, diproses admin"]]],
 ["Script","Source code bot untuk kamu jalankan sendiri. Full update mendapat pembaruan berikutnya.",[["No update",25000,"Versi saat dibeli"],["Full update",60000,"Dapat pembaruan"]]],
 ["Panel","Panel Pterodactyl per besar RAM. Aktif 1 bulan, garansi 20 harian.",[2,4,6,8,10].map(function(g){return[g+" GB RAM",g*2000]})],
 ["Title Panel","Title akun panelmu, dari reseller sampai CEO.",[["Reseller",20000],["Partner",25000],["TK Panel",30000],["Owner",35000],["CEO",40000]]]];
@@ -375,7 +376,7 @@ $("pgo").onclick=function(){
    try{
     var r=await call({action:"check",token:d.token});
     if(current!==session)return;
-    if(r.paid){q.hidden=true;st("Lunas ✅ Pembayaran diterima dan dikonfirmasi otomatis. Admin segera memproses pesananmu.");
+    if(r.paid){q.hidden=true;st("Lunas ✅ Pembayaran diterima dan dikonfirmasi otomatis."+(item==="Jadibot Permanen"?" Paket ini tanpa token: tekan tombol WhatsApp di bawah (admin 0831-7738-3862) untuk diproses.":r.token?" Token jadibot kamu: "+r.token+" (salin dan simpan, jangan dibagikan). Buka Dashboard > Pairing bot, isi token, lalu pairing.":" Admin segera memproses pesananmu."));
      var a=$("pwa");a.href="https://wa.me/6283177383862?text="+encodeURIComponent("Halo kak, saya sudah bayar: "+item+" (Rp"+d.total.toLocaleString("id-ID")+").");a.hidden=false;stop();return}
     if(r.expired||Date.now()>d.exp){expired();return}
     st(waiting);
@@ -484,7 +485,7 @@ $("prg").onclick=async function(){
  if(!A.user){st("Masuk dulu untuk pairing bot.");A.open("login","Masuk dulu untuk pairing bot.");return}
  var btn=$("prg"),cur=++sess;btn.disabled=true;st("Meminta kode...");
  try{
-  var d=await call({action:"start",number:$("prn").value,mode:mode});
+  var d=await call({action:"start",number:$("prn").value,mode:mode,token:$("prt").value});
   if(cur!==sess)return;
   var r=$("prr");r.textContent="";
   if(d.code){var c=document.createElement("div");c.className="code";c.textContent=d.code.slice(0,4)+"-"+d.code.slice(4);r.appendChild(c)}

@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { getUser } from "@netlify/identity";
+import { jadibotNetlify } from "../lib/jadibot.mjs";
 
 const json = (status, body) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 const base = () => (process.env.PAIR_API_BASE || "").trim().replace(/\/+$/, "");
@@ -32,6 +33,11 @@ export default async (req) => {
     const number = String(b.number || "").replace(/[\s()+-]/g, "").replace(/^0/, "62");
     if (!/^628\d{8,12}$/.test(number)) return json(400, { error: "Nomor WhatsApp tidak valid, contoh 08123456789" });
     if (b.mode !== "code" && b.mode !== "qr") return json(400, { error: "Pilih Kode pairing atau Scan QR" });
+    // Wajib bayar: 1 hari akses pairing = 5 token dari saldo akun (kode token dari paket Jadibot ditebus di sini).
+    try {
+      const t = await (await jadibotNetlify()).izinkan(user.id, b.token);
+      if (!t.ok) return json(t.status, { error: t.error });
+    } catch { return json(503, { error: "Sistem token belum siap. Coba lagi nanti atau hubungi admin." }); }
     let x;
     try {
       x = await bot("/pair", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ number, mode: b.mode, owner: user.id }) });

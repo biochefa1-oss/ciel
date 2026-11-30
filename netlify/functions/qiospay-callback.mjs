@@ -1,7 +1,8 @@
-import { PRICE } from "../lib/katalog.mjs";
+import { PRICE, PERMANEN, ADMIN_WA_LINK } from "../lib/katalog.mjs";
 import { sendWhatsApp } from "../lib/fonnte.mjs";
 import { configured, getInvoice, verifyCallback } from "../lib/qiospay.mjs";
 import { kirimTelegram } from "../lib/telegram.mjs";
+import { isJadibot, jadibotNetlify } from "../lib/jadibot.mjs";
 
 const json = (status, body, headers) => Response.json(body, { status, headers: { "cache-control": "no-store", ...headers } });
 const clean = (value, n = 80) => typeof value === "string" ? value.replace(/[\r\n]+/g, " ").trim().slice(0, n) : "";
@@ -59,9 +60,19 @@ export default async (req) => {
     return json(200, { ok: true, paid: true, accepted: false });
   }
 
-  const pesan = `Halo, pembayaran paket ${item} sebesar ${rp(total)} sudah kami terima. Pesananmu segera diproses admin. Terima kasih.`;
+  // Paket Jadibot: terbitkan token (idempoten per tagihan). Gagal tidak membatalkan acc; admin diberi tahu untuk membuat manual.
+  let token = "", tokenGagal = false;
+  if (isJadibot(item)) {
+    try { token = (await (await jadibotNetlify()).terbitkan(inv)) ?? ""; } catch { console.error("jadibot: token gagal diterbitkan"); }
+    tokenGagal = !token;
+  }
+  const infoToken = token ? `\nToken jadibot: ${token}` : tokenGagal ? "\n⚠️ Token jadibot GAGAL dibuat otomatis, terbitkan manual (endpoint jbtoken)." : "";
+  const pesan = `Halo, pembayaran paket ${item} sebesar ${rp(total)} sudah kami terima. ` + (token
+    ? `Token jadibot kamu: ${token}\nBuka Dashboard > Pairing bot di situs, isi kolom Token jadibot, lalu pairing. Jangan bagikan token ini.`
+    : item === PERMANEN ? `Paket ini tanpa token. Hubungi admin untuk diproses: ${ADMIN_WA_LINK}`
+    : "Pesananmu segera diproses admin. Terima kasih.");
   const tombol = nomor ? [[{ text: "💬 Chat pembeli", url: `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}` }]] : undefined;
-  if (!(await beriTahuAdmin(`✅ DITERIMA OTOMATIS\nUang masuk dan cocok dengan harga paket.\n\n${detail}`, tombol)))
+  if (!(await beriTahuAdmin(`✅ DITERIMA OTOMATIS\nUang masuk dan cocok dengan harga paket.\n\n${detail}${infoToken}`, tombol)))
     return json(502, { error: "Notifikasi admin gagal" });
 
   // Balasan ke pembeli bersifat tambahan: kegagalannya tidak membatalkan acc.

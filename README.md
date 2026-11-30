@@ -27,6 +27,7 @@ Atur variabel berikut di Netlify dengan cakupan Functions. Jangan menyimpan nila
 | `SITE_URL` | Alamat situs (contoh `https://nama-situs.netlify.app`, tanpa garis miring akhir). Dipakai untuk `callback_url` QiosPay. |
 | `IZZXD_APIKEY` | Kredensial React CH. |
 | `IZZXD_API_BASE` | Opsional, jika host API React CH berbeda dari bawaan. |
+| `JADIBOT_ADMIN_KEY` | Opsional, minimal 24 karakter acak. Kunci admin untuk menerbitkan token Jadibot manual lewat `jbtoken` (lihat bagian Token Jadibot). |
 | `PAIR_API_BASE`, `PAIR_APIKEY` | Alamat HTTPS dan kunci server bot untuk pairing otomatis (lihat bagian Pairing bot). |
 
 QiosPay memakai `https://my.qiospay.com/v1` (`POST /invoices` untuk tagihan, `GET /invoices/{id}` untuk status). Setiap tagihan dari situs menyertakan `callback_url` produksi secara otomatis. Isi juga kolom **Callback URL** di menu Toko & API Key QiosPay dengan alamat di bawah supaya tombol "Tes callback" (event `ping`) membalas 200:
@@ -75,6 +76,27 @@ Halaman Dashboard > Pairing bot memanggil `/.netlify/functions/pair` (wajib logi
 Server bot untuk kontrak ini sudah tersedia di repositori bot (`src/lib/sytx-pair-api.js`, lihat `PAIRING_WEB.md` di sana). `PAIR_API_BASE` boleh HTTPS (autentikasi Bearer) atau HTTP biasa (autentikasi HMAC; kunci tidak dikirim), dan `PAIR_APIKEY` harus sama dengan nilai di bot.
 
 Fungsi ini sendiri belum membatasi laju dan belum mengecek paket aktif; server bot (`sytx-pair-api.js`) menegakkan paket jadibot aktif, batas total, dan batas percobaan per akun.
+
+## Token Jadibot (wajib bayar)
+
+Token adalah saldo akun. **1 hari akses pairing = 5 token.** Alurnya:
+
+1. Pembeli membayar paket Jadibot lewat QRIS: **1 hari** (Rp3.000, 5 token), **7 hari** (Rp15.000, 35 token), atau **30 hari** (Rp45.000, 150 token). Setelah lunas, server menerbitkan satu kode `JB-XXXX-XXXX-XXXX-XXXX`. Kode muncul di dialog pembayaran dan di halaman Return URL, dan dikirim ke admin (Telegram) dan pembeli (WhatsApp lewat Fonnte). Satu tagihan hanya menerbitkan satu kode, walau callback diulang.
+2. Di Dashboard > Pairing bot, pembeli login, mengisi kode, lalu menekan Mulai pairing. Kode terikat ke akun itu (tidak bisa dipakai akun lain) dan nilainya masuk ke saldo.
+3. Saat pairing dimulai dan akses belum aktif, saldo dipotong 5 token dan akses aktif 24 jam; pairing ulang dalam 24 jam itu tidak memotong lagi. Kolom kode boleh dikosongkan selama saldo cukup.
+4. Saldo kurang dari 5 dan tanpa kode valid: `pair` membalas 402 dan tidak meneruskan apa pun ke server bot.
+
+Data disimpan di Netlify Blobs (store `jadibot`): `inv/<order>`, `tok/<kode>`, `user/<id akun>` (saldo dan akhir akses). Bila penyimpanan tidak bisa dipakai, pairing ditolak (503), bukan dibuka.
+
+Pembayaran manual (bukti transfer) atau kode yang gagal dibuat otomatis: isi `JADIBOT_ADMIN_KEY`, lalu terbitkan dari terminal tanpa menaruh kunci di riwayat:
+
+```text
+read -s K; curl -s -X POST https://NAMA-SITUS-ANDA.netlify.app/.netlify/functions/jbtoken -H "Authorization: Bearer $K" -d '{"item":"Jadibot 7 hari"}'; unset K
+```
+
+**Jadibot Permanen** (Rp40.000) tidak memakai token: setelah lunas, pembeli diarahkan ke WhatsApp admin (dialog pembayaran, halaman Return URL, dan pesan WhatsApp ke pembeli) untuk diproses manual.
+
+Harga paket ada di `netlify/lib/katalog.mjs` (harus sama dengan array `S` di `public/index.html`); jumlah token per paket (`NILAI`) dan token per hari (`TOKEN_PER_HARI`) ada di `netlify/lib/jadibot.mjs`.
 
 ## Samurai dan efek pembuka
 

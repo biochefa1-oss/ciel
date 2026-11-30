@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { PRICE } from "../lib/katalog.mjs";
 import { configured, createInvoice, getInvoice, qrImageUrl, signToken } from "../lib/qiospay.mjs";
+import { isJadibot, jadibotNetlify } from "../lib/jadibot.mjs";
 
 const out = (status, body) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -56,7 +57,12 @@ export default async (req) => {
     try { payment = await getInvoice(o.id); }
     catch { return out(502, { error: "Status tidak bisa dicek" }); }
     if (!payment || (o.total !== undefined && payment.total_amount !== o.total)) return out(502, { error: "Status tidak bisa diverifikasi" });
-    return out(200, { paid: payment.status === "paid", expired: payment.status === "expired" || payment.status === "cancelled" });
+    const paid = payment.status === "paid";
+    let token;
+    if (paid && isJadibot(payment.metadata?.item ?? payment.description)) {
+      try { token = (await (await jadibotNetlify()).terbitkan(payment)) ?? undefined; } catch { console.error("jadibot: token gagal diterbitkan"); }
+    }
+    return out(200, { paid, expired: payment.status === "expired" || payment.status === "cancelled", ...(token ? { token } : {}) });
   }
   return out(400, { error: "Action tidak dikenal" });
 };
