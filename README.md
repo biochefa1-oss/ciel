@@ -35,6 +35,10 @@ QiosPay memakai `https://my.qiospay.com/v1` (`POST /invoices` untuk tagihan, `GE
 https://NAMA-SITUS-ANDA.netlify.app/.netlify/functions/qiospay-callback
 ```
 
+### Return URL
+
+Isi **Return URL** di menu Toko & API Key QiosPay dengan `https://NAMA-SITUS-ANDA.netlify.app/.netlify/functions/selesai`. Fungsi `selesai` memverifikasi `signature` parameter kembali, mengambil ulang status dari API QiosPay, lalu menampilkan halaman lunas, menunggu, kedaluwarsa, atau dibatalkan. Halaman ini hanya menampilkan status; acc pesanan tetap lewat callback.
+
 ### Auto acc
 
 Saat QiosPay mengirim `invoice.paid`, `qiospay-callback` melakukan ini:

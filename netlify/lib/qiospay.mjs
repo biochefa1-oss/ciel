@@ -64,3 +64,12 @@ export function verifyCallback(header, raw) {
 }
 
 export const signToken = (payload) => createHmac("sha256", privateKey()).update(`pay-token.${payload}`).digest("base64url");
+
+// Parameter halaman kembali: signature = HMAC-SHA256(PrivateKey, order_id|status|total|invoice_id), hex huruf kecil.
+export function verifyReturn(q) {
+  const key = privateKey();
+  const sig = q.get("signature") ?? "";
+  if (!key || !/^[\da-f]{64}$/i.test(sig)) return false;
+  const text = ["order_id", "status", "total", "invoice_id"].map((k) => q.get(k) ?? "").join("|");
+  return timingSafeEqual(createHmac("sha256", key).update(text).digest(), Buffer.from(sig, "hex"));
+}

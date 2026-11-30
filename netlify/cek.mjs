@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
 const files = fs.readdirSync(path.join(root, "netlify/functions")).filter((file) => /\.[cm]?js$/.test(file));
 const fns = files.map((file) => file.replace(/\.[^.]+$/, ""));
 const bad = [];
-const required = ["akun", "bukti", "pair", "pay", "qiospay-callback", "rch", "telegram-callback"];
+const required = ["akun", "bukti", "pair", "pay", "qiospay-callback", "rch", "selesai", "telegram-callback"];
 for (const f of new Set([...required, ...[...html.matchAll(/\/\.netlify\/functions\/([\w-]+)/g)].map((m) => m[1])])) if (!fns.includes(f)) bad.push(`file fungsi ${f} tidak ada`);
 for (const v of new Set([...html.matchAll(/v\/[\w-]+\.mp4/g)].map((m) => m[0]))) if (!fs.existsSync(path.join(root, "public", v))) bad.push(`video public/${v} dipanggil HTML tapi file-nya tidak ada`);
 if (/samurai\.svg/.test(html) && !fs.existsSync(path.join(root, "public/samurai.svg"))) bad.push("public/samurai.svg dipanggil HTML tapi file-nya tidak ada");
