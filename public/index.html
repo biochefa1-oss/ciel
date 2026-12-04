@@ -562,6 +562,58 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
 #am[data-mode=reset] #amx,#am[data-mode=invite] #amx{display:none}
 #atst{position:fixed;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 62px));transform:translateX(-50%);z-index:100000;max-width:calc(100vw - 32px);padding:10px 16px;border:2.5px solid var(--paper);background:var(--ink);color:var(--paper);font:700 12.5px var(--mn)}
 #atst[hidden]{display:none}
+
+/* ===== MOBILE FIT + STAGGERED ENTRANCE (2026-12-04) ===== */
+/* Portrait phones/tablets: the scene art is 1440x810 (16:9), so
+   object-fit:cover on a tall screen crops ~74% of it away (the "too
+   zoomed" look). Contain shows the whole scene; the black letterbox
+   blends into the ink background. */
+@media(max-width:820px) and (orientation:portrait){
+  .art-wrap{inset:0;width:100%;height:100%}
+  .art-img{object-fit:contain;object-position:center 42%}
+  .comic-plaque{max-width:88vw;padding:11px 14px}
+  .comic-plaque h2,.comic-plaque h1{font-size:clamp(1.25rem,6.4vw,1.6rem)}
+  .comic-plaque p{font-size:11px;line-height:1.5}
+  #hd{padding-left:10px;padding-right:10px}
+  .brand-tag{padding:5px 8px;font-size:9.5px}
+  .pf{padding:6px 9px;font-size:9.5px}
+  .exp-title{font-size:clamp(1.7rem,9vw,2.4rem)}
+  .bottle-bar{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:94vw;gap:8px}
+  .btl-card{flex:1 1 150px;padding:8px 10px}
+  .btl-card b{font-size:1rem}
+  .portal-card{padding:11px 13px}
+  #ent{left:10px}
+  #hud{right:10px}
+}
+/* Staggered entrance: when a scene becomes active, its contents appear
+   one by one (kicker -> title -> text -> cards). Pure CSS, keyed on the
+   .active class the scrollytelling already toggles, so it replays every
+   time you enter a scene. */
+.scene .comic-plaque>*,
+.scene .sc6-hero>*,
+.scene #end>*,
+.scene .bottle-bar>*{opacity:0}
+.scene.active .comic-plaque>*,
+.scene.active .sc6-hero>*,
+.scene.active #end>*,
+.scene.active .bottle-bar>*{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) forwards}
+.scene.active .comic-plaque>*:nth-child(1),
+.scene.active .sc6-hero>*:nth-child(1),
+.scene.active #end>*:nth-child(1),
+.scene.active .bottle-bar>*:nth-child(1){animation-delay:.08s}
+.scene.active .comic-plaque>*:nth-child(2),
+.scene.active .sc6-hero>*:nth-child(2),
+.scene.active #end>*:nth-child(2),
+.scene.active .bottle-bar>*:nth-child(2){animation-delay:.22s}
+.scene.active .comic-plaque>*:nth-child(3),
+.scene.active .bottle-bar>*:nth-child(3){animation-delay:.36s}
+.scene.active .comic-plaque>*:nth-child(4),
+.scene.active .bottle-bar>*:nth-child(4){animation-delay:.5s}
+.scene.active .comic-plaque>*:nth-child(n+5){animation-delay:.64s}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .scene .comic-plaque>*,.scene .sc6-hero>*,.scene #end>*,.scene .bottle-bar>*{animation:none!important;opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
