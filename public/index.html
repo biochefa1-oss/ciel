@@ -147,6 +147,9 @@ body::after{
   -webkit-user-drag:none;
   filter:contrast(1.04) saturate(1.03);
 }
+/* <picture> wrapper around .art-img (portrait source on mobile): it must
+   fill .art-wrap so the img inside keeps its 100% sizing. */
+.art-wrap picture{display:block;width:100%;height:100%}
 .scene-vignette{
   position:absolute;
   inset:0;
@@ -564,44 +567,13 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
 #atst[hidden]{display:none}
 
 /* ===== MOBILE FIT + STAGGERED ENTRANCE (2026-12-04) ===== */
-/* Portrait phones/tablets: the scene art is 1440x810 (16:9), so
-   object-fit:cover on a tall screen crops ~74% of it away (the "too
-   zoomed" look). Contain shows the whole scene; the black letterbox
-   blends into the ink background. */
+/* Portrait phones/tablets: each scene now has a dedicated 9:16 portrait
+   version (scene_0N-portrait.webp, served via <picture>). One full image
+   fills the phone screen — no backdrop, no pillar strips, no seams. */
 @media(max-width:820px) and (orientation:portrait){
   .art-wrap{inset:0;width:100%;height:100%}
-  .art-img{object-fit:contain;object-position:center 42%;position:relative;z-index:1;
-    /* Feather the top/bottom edges so the sharp scene dissolves into its
-       own continuation behind it — one image, no visible seam. */
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
-    mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%)}
-  /* Sharp continuation: the same scene art, at cover scale, fills the
-     letterbox bars so the image itself continues into them (no blur,
-     no darkening) — the whole sharp scene stays visible on top. */
-  .art-wrap::before{content:"";position:absolute;inset:-15%;background-size:cover;background-position:center}
-  #aw1::before{background-image:url(/scenes/scene_01.webp)}
-  #aw2::before{background-image:url(/scenes/scene_02.webp)}
-  #aw3::before{background-image:url(/scenes/scene_03.webp)}
-  #aw4::before{background-image:url(/scenes/scene_04.webp)}
-  #aw5::before{background-image:url(/scenes/scene_05.webp)}
-  #aw6::before{background-image:url(/scenes/scene_06.webp)}
-  /* Pillar continuation (tanpa garis): narrow strips at the left/right
-     edges show ONLY the pillar shaft — the image is stretched tall
-     (600%) and centred (50%) so the strip shows just the middle band
-     of the edge column (pure vertical fluting), no frame, no base, no
-     tile seams. One samurai image only; the pillars run unbroken. */
-  .scene::before,.scene::after{
-    content:"";position:absolute;top:0;bottom:0;width:15vw;z-index:1;
-    background-size:100vw 600%;background-repeat:no-repeat;pointer-events:none;
-  }
-  .scene::before{left:0;background-position:0% 50%}
-  .scene::after{right:0;background-position:100% 50%}
-  #sc1::before,#sc1::after{background-image:url(/scenes/scene_01.webp)}
-  #sc2::before,#sc2::after{background-image:url(/scenes/scene_02.webp)}
-  #sc3::before,#sc3::after{background-image:url(/scenes/scene_03.webp)}
-  #sc4::before,#sc4::after{background-image:url(/scenes/scene_04.webp)}
-  #sc5::before,#sc5::after{background-image:url(/scenes/scene_05.webp)}
-  #sc6::before,#sc6::after{background-image:url(/scenes/scene_06.webp)}
+  /* Cover on a 9:16 portrait crops only a sliver at the sides. */
+  .art-img{object-fit:cover;object-position:center;position:relative;z-index:1}
   .comic-plaque{max-width:88vw;padding:11px 14px}
   .comic-plaque h2,.comic-plaque h1{font-size:clamp(1.25rem,6.4vw,1.6rem)}
   .comic-plaque p{font-size:11px;line-height:1.5}
@@ -671,7 +643,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 01: Crimson Woodcut Door & Anatomical Ink Hand -->
   <section class="scene active" id="sc1">
     <div class="art-wrap" id="aw1">
-      <img class="art-img" src="/scenes/scene_01.webp" alt="Gerbang Merah Raciel VIP" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_01-portrait.webp"><img class="art-img" src="/scenes/scene_01.webp" alt="Gerbang Merah Raciel VIP" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <div class="nocturno-strip">NOCTURNO · VIP</div>
@@ -686,7 +658,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 02: Etched Classical Columns, Crimson Moon & Cloaked Warrior -->
   <section class="scene" id="sc2">
     <div class="art-wrap" id="aw2">
-      <img class="art-img" src="/scenes/scene_02.webp" alt="Bayangan Otomatis 1.400 Fitur" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_02-portrait.webp"><img class="art-img" src="/scenes/scene_02.webp" alt="Bayangan Otomatis 1.400 Fitur" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <div class="comic-plaque" style="left:clamp(18px,4.2vw,60px);bottom:clamp(74px,12vh,126px)">
@@ -699,7 +671,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 03: Crimson Fluted Temple Hall & Manga Eyes Cut-In -->
   <section class="scene" id="sc3">
     <div class="art-wrap" id="aw3">
-      <img class="art-img" src="/scenes/scene_03.webp" alt="Lorong Kuil Pilih Jalurmu" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_03-portrait.webp"><img class="art-img" src="/scenes/scene_03.webp" alt="Lorong Kuil Pilih Jalurmu" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <div class="comic-plaque" style="right:clamp(18px,4vw,56px);top:clamp(82px,12vh,124px)">
@@ -712,7 +684,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 04: Three Ribbed Glass Elixir Bottles & Hand Pouring Golden Spirit -->
   <section class="scene" id="sc4">
     <div class="art-wrap" id="aw4">
-      <img class="art-img" src="/scenes/scene_04.webp" alt="Tiga Ramuan Layanan VIP" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_04-portrait.webp"><img class="art-img" src="/scenes/scene_04.webp" alt="Tiga Ramuan Layanan VIP" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <button type="button" class="orb-btn" id="orbPour" data-open="sh" style="left:64%;top:22%;transform:translate(-50%,-50%)" aria-label="Tuang dan buka paket">TAHAN<br>&amp; TUANG</button>
@@ -735,7 +707,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 05: Explosive Radial Ink Burst & Mid-Air Freefalling Figure -->
   <section class="scene" id="sc5">
     <div class="art-wrap" id="aw5">
-      <img class="art-img" src="/scenes/scene_05.webp" alt="Terjun ke Inti Tanpa Ribet" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_05-portrait.webp"><img class="art-img" src="/scenes/scene_05.webp" alt="Terjun ke Inti Tanpa Ribet" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <div class="comic-plaque" style="left:clamp(18px,4.2vw,60px);bottom:clamp(74px,12vh,126px)">
@@ -748,7 +720,7 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   <!-- SCENE 06: Engraved Greco-Roman Colonnade & Climax Portal -->
   <section class="scene" id="sc6">
     <div class="art-wrap" id="aw6">
-      <img class="art-img" src="/scenes/scene_06.webp" alt="Portal Resmi Raciel VIP Experience" decoding="async">
+      <picture><source media="(max-width:820px) and (orientation:portrait)" srcset="/scenes/scene_06-portrait.webp"><img class="art-img" src="/scenes/scene_06.webp" alt="Portal Resmi Raciel VIP Experience" decoding="async"></picture>
     </div>
     <div class="scene-vignette"></div>
     <div class="sc6-layout">
