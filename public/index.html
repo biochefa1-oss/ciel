@@ -585,18 +585,17 @@ button.mp:hover{transform:translate(2.5px,2.5px);box-shadow:3.5px 3.5px 0 var(--
   #aw4::before{background-image:url(/scenes/scene_04.webp)}
   #aw5::before{background-image:url(/scenes/scene_05.webp)}
   #aw6::before{background-image:url(/scenes/scene_06.webp)}
-  /* Pillar continuation: narrow strips at the left/right edges show the
-     scene's own edge columns at the same scale as the main image, tiled
-     vertically and aligned (42%) with it, so the pillars run unbroken
-     from the top to the bottom of the screen instead of stopping at the
-     image's edges. The circle stays only in the main image — the strips
-     show just the edge columns. */
+  /* Pillar continuation (tanpa garis): narrow strips at the left/right
+     edges show ONLY the pillar shaft — the image is stretched tall
+     (600%) and centred (50%) so the strip shows just the middle band
+     of the edge column (pure vertical fluting), no frame, no base, no
+     tile seams. One samurai image only; the pillars run unbroken. */
   .scene::before,.scene::after{
     content:"";position:absolute;top:0;bottom:0;width:15vw;z-index:1;
-    background-size:100vw auto;background-repeat:repeat-y;pointer-events:none;
+    background-size:100vw 600%;background-repeat:no-repeat;pointer-events:none;
   }
-  .scene::before{left:0;background-position:0% 42%}
-  .scene::after{right:0;background-position:100% 42%}
+  .scene::before{left:0;background-position:0% 50%}
+  .scene::after{right:0;background-position:100% 50%}
   #sc1::before,#sc1::after{background-image:url(/scenes/scene_01.webp)}
   #sc2::before,#sc2::after{background-image:url(/scenes/scene_02.webp)}
   #sc3::before,#sc3::after{background-image:url(/scenes/scene_03.webp)}
