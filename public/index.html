@@ -1,127 +1,522 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Raciel VIP — sewa bot WhatsApp</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Glitch&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RACIEL VIP — Interactive Comic Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0a0a0a;--paper:#d9d5ca;--ash:#8d8a82;--dp:Anton,Impact,"Arial Narrow",sans-serif}
+:root{
+  --ink:#090909;
+  --paper:#f5f2ea;
+  --red:#d9141e;
+  --red-dark:#8e0b12;
+  --gold:#f4cf1a;
+  --cyan:#29c5f6;
+  --green:#55e047;
+  --ash:#7d7a72;
+  --dp:"Anton",Impact,"Arial Narrow",sans-serif;
+  --sr:"Cinzel",Georgia,serif;
+  --mn:"Space Mono",monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ink);color:var(--ink);font-family:"Space Mono",monospace}
-#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-#bl{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;transition:opacity 1.6s ease}
-.sz{height:380vh;position:relative;z-index:10;pointer-events:none}
-.panel{border:4px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
-.pf{border:4px solid var(--ink);background:var(--paper);font-family:inherit;color:var(--ink);cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.pi{border:4px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:8px 8px 0 var(--ash)}
-.dp{font-family:var(--dp);text-transform:uppercase;letter-spacing:.01em;line-height:.88;font-weight:400}
-.fx{display:flex;align-items:baseline;gap:12px}
-.fixed{position:fixed}.nope{pointer-events:none}
-#hd{top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px}
-#hd .pi{padding:4px 12px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;pointer-events:auto}
-#hd .pf{padding:4px 12px;font-size:12px;text-transform:uppercase;pointer-events:auto;margin-left:8px}
-#hero{left:16px;bottom:160px;z-index:10}
-#hero .panel{padding:20px}
-.pill{display:inline-block;background:#ff6a3d;color:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
-.tk{font-family:"Rubik Glitch",Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);text-shadow:3px 3px #d8202f,-2px -2px #8d8a828c;line-height:.98;font-size:clamp(2.6rem,14vw,6.5rem);font-weight:400}
-.gl{white-space:pre-line;display:inline-block;position:relative}
-.gl:before,.gl:after{content:attr(data-text);white-space:pre-line;pointer-events:none;clip-path:inset(0 0 100%);position:absolute;inset:0}
-.gl:before{color:#d8202f;animation:glA 3.1s step-end infinite}.gl:after{color:var(--ash);animation:glB 2.3s step-end infinite}
-@keyframes glA{0%,84%,to{clip-path:inset(0 0 100%);transform:none}86%{clip-path:inset(8% 0 62%);transform:translate(-4px,1px)}90%{clip-path:inset(52% 0 18%);transform:translate(3px,-1px)}94%{clip-path:inset(30% 0 44%);transform:translate(-2px)}}
-@keyframes glB{0%,70%,to{clip-path:inset(0 0 100%);transform:none}72%{clip-path:inset(60% 0 8%);transform:translate(4px)}76%{clip-path:inset(18% 0 58%);transform:translate(-3px,1px)}80%{clip-path:inset(40% 0 30%);transform:translate(2px,-1px)}}
-@keyframes pulse{0%,to{box-shadow:7px 7px var(--ash)}50%{box-shadow:7px 7px var(--ash),0 0 28px 4px #d8202f59}}
-.be{text-align:center;border:4px solid var(--paper);background:var(--ink);min-width:min(78vw,340px);color:var(--paper);font-family:var(--dp);text-transform:uppercase;letter-spacing:.12em;padding:.9rem 2.6rem;font-size:clamp(2rem,9vw,3rem);cursor:pointer;text-decoration:none;display:inline-block;animation:pulse 2s infinite}
-.be:active{transform:translate(4px,4px);box-shadow:3px 3px var(--ash)}
-.bm{border:4px solid var(--ink);background:var(--paper);font-family:var(--dp);text-transform:uppercase;letter-spacing:.04em;box-shadow:6px 6px 0 var(--ink);padding:.75rem 1.4rem;font-size:1.25rem;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:transform 80ms,box-shadow 80ms,background .08s}
-.bm:hover{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--ink);transform:translate(3px,3px)}
-#ent{left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px}
-#ent span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#d9d5cacc}
-.sp{position:fixed;bottom:96px;z-index:10;width:min(90vw,380px);pointer-events:none;opacity:0}
-.sp.l{left:12px}.sp.r{right:12px}
-.sp .panel{padding:16px}.sp .big{font-size:3rem;color:var(--ash)}.sp h3{font-size:1.9rem}
-.sp ol{margin-top:12px;display:grid;gap:8px;list-style:none;font-size:13px;line-height:1.3}
-.sp li{display:flex;gap:8px}.sp li b{font-size:1rem;flex:none;line-height:1.3}
-#hud{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;opacity:0}
-#gb{display:flex;align-items:center;gap:12px;padding:8px 16px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
-#gb .dp{font-size:2.2rem}#gb small{font-size:12px;font-weight:700;text-transform:uppercase;line-height:1.2}
-.ct{display:flex;gap:8px}.ct .pf{width:48px;height:48px;font-size:20px}
-#end{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;margin:0 auto;max-width:48rem;display:flex;flex-direction:column;gap:20px;opacity:0;pointer-events:none}
-#end .row{display:grid;gap:16px;padding:16px}
-#end h2{font-size:2.4rem}#end p.s{margin-top:8px;font-size:14px;line-height:1.5}
-.wr{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ctc{padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.ctc span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
-#dots{right:6px;top:50%;transform:translateY(-50%);z-index:10;display:none;flex-direction:column;gap:3px}
-#dots i{display:block;height:5px;border-radius:9px;border:1px solid #d9d5cab3;width:8px}
-#dots i.o{width:12px;background:#d9d5cab3}#dots i.c{width:20px;background:var(--paper)}
-#tip{z-index:35;background:var(--paper);padding:4px 8px;font-size:12px;font-weight:700;text-transform:uppercase;display:none;transform:translate(-50%,-130%)}
-#md{position:fixed;inset:0;z-index:40;background:#0009;display:none;align-items:center;justify-content:center;padding:12px}
-.dlg{width:100%;max-width:28rem;padding:20px;max-height:86vh;overflow:auto}
-.sb{justify-content:space-between;align-items:flex-start}
-.huge{font-size:3.8rem}.bd{margin-top:8px;display:flex;gap:8px;font-size:12px;font-weight:700;text-transform:uppercase}
-.bi{background:var(--ink);color:var(--paper);padding:4px 8px}.bo{border:2px solid var(--ink);padding:4px 8px}
-.dlg .tx{margin:20px 0 14px;font-size:14px;line-height:1.6}.dlg .nt{margin-top:12px;font-size:11px;color:#555}
-.x{padding:4px 12px;font-size:18px}
-@media(min-width:640px){#dots{display:flex}}
-@media(max-width:420px){#end{gap:12px}#end .row{padding:12px;gap:10px}#end h2{font-size:2rem}#end p.s{font-size:13px}#end .bm{padding:.5rem .9rem;font-size:1.05rem}#end .be{padding:.6rem 2rem}.ctc{padding:8px}}
-@media(min-width:768px){#hd{padding:24px}#hero{left:40px}.sp.l{left:40px}.sp.r{right:64px}#hud{left:24px;right:24px}#end .row{grid-template-columns:1fr auto;padding:24px}#end h2{font-size:3.6rem}}
-@media(prefers-reduced-motion:reduce){.gl:before,.gl:after,.be{animation:none}}
-html.mo,html.mo body,html.amo,html.amo body{overflow:hidden}
-#hd>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#hd .pf{margin-left:0}
+html{background:var(--ink);scroll-behavior:auto}
+body{
+  background:var(--ink);
+  color:var(--ink);
+  font-family:var(--mn);
+  overflow-x:hidden;
+  selection-background-color:var(--gold);
+}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* Subtle paper & comic ink grain overlay */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:55;
+  pointer-events:none;
+  opacity:.09;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 1px,transparent 1px 4px),
+    radial-gradient(rgba(255,255,255,.35) 1px,transparent 0);
+  background-size:4px 100%,11px 11px;
+  mix-blend-mode:multiply;
+}
+
+#bl{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;transition:opacity 1.2s ease}
+.fixed{position:fixed}
+.nope{pointer-events:none}
+
+/* ===== TOP NAV (Nocturno corner badge + Raciel VIP actions) ===== */
+#hd{
+  top:0;left:0;right:0;z-index:32;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+}
+.brand-tag{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--paper);color:var(--ink);
+  border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  padding:5px 12px;
+  font:700 11px/1 var(--mn);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.brand-tag b{color:var(--red);font-weight:700}
+.nav-right{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+}
+.pf{
+  border:2.5px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  font:700 11px/1 var(--mn);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:7px 12px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:3px 3px 0 var(--ink);
+  transition:transform .1s,box-shadow .1s,background .12s,color .12s;
+}
+.pf:hover{background:var(--gold);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.pf.grp-pill{background:var(--green);color:var(--ink)}
 #acc[data-on="1"]{background:var(--ink);color:var(--paper)}
-.ov{position:fixed;inset:0;z-index:40;background:#0009;display:none;align-items:center;justify-content:center;padding:12px;overscroll-behavior:contain}
+
+/* Stage indicator */
+.stg{display:flex;gap:4px;font:700 10px var(--mn);text-transform:uppercase;pointer-events:auto}
+.stg i{font-style:normal;padding:3px 7px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.stg i.on{background:var(--ink);color:var(--paper)}
+.stg i+i:before{content:"›";margin-right:4px}
+.stg[hidden]{display:none}
+#stg{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:33}
+@media(max-width:820px){#stg{top:calc(54px + env(safe-area-inset-top,0px))}}
+
+/* ===== SCROLLYTELLING STAGE ===== */
+.scroll-track{
+  height:680vh;
+  position:relative;
+  z-index:1;
+}
+#stage{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:5;
+  overflow:hidden;
+  background:var(--red);
+}
+.scene{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  pointer-events:none;
+  will-change:opacity,transform;
+  overflow:hidden;
+}
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+}
+.scene svg.art{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* Comic plaques & captions */
+.comic-plaque{
+  position:absolute;
+  background:var(--paper);
+  color:var(--ink);
+  border:3px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  padding:14px 18px;
+  max-width:min(86vw,350px);
+  z-index:8;
+}
+.comic-plaque .kicker{
+  display:inline-block;
+  font:700 10px/1 var(--mn);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  background:var(--ink);
+  color:var(--paper);
+  padding:3px 7px;
+  margin-bottom:8px;
+}
+.comic-plaque h2,.comic-plaque h1{
+  font:400 clamp(1.5rem,3.4vw,2.35rem)/.95 var(--dp);
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  margin-bottom:6px;
+}
+.comic-plaque p{
+  font:400 12px/1.5 var(--mn);
+  color:#1f1e1b;
+}
+
+/* Interactive white Nocturno orb button */
+.orb-btn{
+  position:absolute;
+  width:58px;height:58px;
+  border-radius:50%;
+  border:3px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  cursor:pointer;
+  z-index:12;
+  display:grid;place-items:center;
+  font:700 9px/1.1 var(--mn);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  box-shadow:0 0 0 8px rgba(245,242,234,.24),5px 5px 0 var(--ink);
+  animation:orbPulse 1.8s ease-in-out infinite;
+  transition:transform .15s,background .15s;
+}
+.orb-btn:hover{transform:scale(1.1);background:var(--gold)}
+@keyframes orbPulse{
+  0%,100%{box-shadow:0 0 0 6px rgba(245,242,234,.22),5px 5px 0 var(--ink)}
+  50%{box-shadow:0 0 0 18px rgba(245,242,234,.08),5px 5px 0 var(--ink)}
+}
+
+/* Scene 1 splash canvas */
+#splashCv{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:10;
+}
+
+/* Scene 4 Interactive Bottle Hotspots */
+.bottle-bar{
+  position:absolute;
+  left:50%;
+  bottom:clamp(18px,4vh,40px);
+  transform:translateX(-50%);
+  z-index:14;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  width:min(94vw,760px);
+}
+.btl-card{
+  flex:1 1 190px;
+  border:3px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:10px 12px;
+  cursor:pointer;
+  text-align:left;
+  font-family:var(--mn);
+  transition:transform .1s,box-shadow .1s;
+}
+.btl-card:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btl-card .dot{
+  display:inline-block;width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--ink);margin-right:6px;vertical-align:middle;
+}
+.btl-card b{font:400 1.25rem/1 var(--dp);text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
+.btl-card small{display:block;font-size:11px;margin-top:4px;color:#222}
+
+/* Scene 6 Climax Portal ("RACIEL VIP EXPERIENCE") */
+#sc6{
+  display:flex;
+  flex-direction:column;
+  background:var(--red);
+}
+.sc6-top{
+  position:relative;
+  flex:0 0 50%;
+  background:var(--red);
+  border-bottom:5px solid var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:52px 16px 18px;
+}
+.sc6-slashes{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.exp-kicker{
+  position:relative;z-index:2;
+  font:700 clamp(11px,1.4vw,14px)/1 var(--mn);
+  letter-spacing:.34em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:8px;
+  text-shadow:2px 2px 0 var(--ink);
+}
+.exp-title{
+  position:relative;z-index:2;
+  font:900 clamp(2.5rem,8.4vw,6.8rem)/.88 var(--sr);
+  color:var(--paper);
+  text-transform:uppercase;
+  text-align:center;
+  letter-spacing:.04em;
+  text-shadow:5px 5px 0 var(--ink);
+}
+.exp-title span{
+  display:block;
+  font-size:.66em;
+  letter-spacing:.12em;
+  margin-top:4px;
+}
+.sc6-colonnade{
+  position:relative;
+  flex:1;
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.sc6-pillars-bg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#end{
+  position:relative;
+  z-index:25;
+  margin:auto;
+  width:min(94vw,920px);
+  padding:14px 0;
+  display:grid;
+  gap:12px;
+}
+.portal-card{
+  border:4px solid var(--ink);
+  background:rgba(245,242,234,.96);
+  box-shadow:8px 8px 0 var(--ink);
+  padding:16px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.portal-card h2{
+  font:400 clamp(1.6rem,3.6vw,2.5rem)/.95 var(--dp);
+  text-transform:uppercase;
+}
+.portal-card p.s{
+  font-size:12.5px;line-height:1.45;max-width:46ch;margin-top:4px;
+}
+.wr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Buttons */
+.panel{border:4px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.dp{font-family:var(--dp);text-transform:uppercase;letter-spacing:.02em;line-height:.92;font-weight:400}
+.be{
+  border:3.5px solid var(--ink);
+  background:var(--gold);
+  color:var(--ink);
+  font:400 clamp(1.25rem,2.5vw,1.7rem)/1 var(--dp);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:.72rem 1.5rem;
+  cursor:pointer;
+  box-shadow:5px 5px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s;
+}
+.be:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.bm{
+  border:3px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  font:400 1.1rem/1 var(--dp);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  box-shadow:4px 4px 0 var(--ink);
+  padding:.62rem 1.05rem;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .08s,box-shadow .08s,background .1s,color .1s;
+}
+.bm:hover{background:var(--ink);color:var(--paper);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.bm.wa-grp{background:var(--green);color:var(--ink)}
+.bm.wa-grp:hover{background:#3ec931;color:var(--ink)}
+.bm.red-cta{background:var(--red);color:var(--paper)}
+
+/* Bottom HUD & Ent prompt */
+#ent{
+  left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:30;display:flex;align-items:center;gap:10px;
+}
+#ent span{
+  background:var(--ink);color:var(--paper);
+  padding:5px 10px;font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  border:2px solid var(--paper);
+}
+#hud{
+  right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:30;display:flex;align-items:center;gap:8px;
+}
+#gb{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 12px;cursor:pointer;
+  border:3px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);
+}
+#gb .dp{font-size:1.55rem;color:var(--red)}
+#gb small{font:700 10px/1.2 var(--mn);text-transform:uppercase;text-align:left}
+.ct{display:flex;gap:6px}
+.ct .pf{width:38px;height:38px;padding:0;font-size:15px}
+
+/* Progress bar on right edge */
+#dots{
+  right:12px;top:50%;transform:translateY(-50%);
+  z-index:28;display:flex;flex-direction:column;gap:6px;
+}
+#dots i{
+  display:block;width:8px;height:18px;
+  border:2px solid var(--ink);background:var(--paper);
+  transition:height .2s,background .2s;
+}
+#dots i.c{height:34px;background:var(--gold)}
+@media(max-width:640px){#dots{display:none}}
+
+/* ===== MANGA DASHBOARD (#isi) ===== */
+html.mo,html.mo body,html.amo,html.amo body,html.imo,html.imo body{overflow:hidden}
+#isi{inset:0;z-index:38;display:flex;flex-direction:column;background:var(--paper)}
+#isi[hidden]{display:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.iw{position:absolute;inset:0;z-index:6;background:var(--red);pointer-events:none;clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+#isi.on .iw{animation:wipe .75s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}50%{clip-path:polygon(45% 0,100% 0,100% 100%,55% 100%)}100%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}}
+.it{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  border-bottom:4px solid var(--ink);background:var(--paper);
+}
+.ib{
+  flex:1;overflow:auto;overscroll-behavior:contain;
+  padding:20px 14px calc(32px + env(safe-area-inset-bottom,0px));
+  background:
+    repeating-linear-gradient(90deg,rgba(9,9,9,.05) 0 1px,transparent 1px 6px),
+    var(--paper);
+}
+.mg{max-width:66rem;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c12{grid-column:span 12}
+.mp{
+  position:relative;display:block;min-width:0;overflow:hidden;
+  border:4px solid var(--ink);background:var(--paper);
+  box-shadow:7px 7px 0 var(--ink);
+  padding:16px 16px 18px;text-align:left;color:var(--ink);font-family:inherit;
+}
+.mp:before{
+  content:attr(data-sfx);position:absolute;right:12px;top:6px;
+  font:400 2rem var(--dp);color:var(--red);text-shadow:2px 2px 0 var(--ink);
+  transform:rotate(-7deg);pointer-events:none;z-index:2;
+}
+button.mp{cursor:pointer;transition:transform 80ms,box-shadow 80ms,background .08s}
+button.mp:hover{transform:translate(3px,3px);box-shadow:4px 4px 0 var(--ink);background:#fff}
+.mp .nm{display:block;font-family:var(--dp);font-size:2.6rem;line-height:.9;color:var(--red)}
+.mp h3{font-family:var(--dp);font-weight:400;font-size:1.75rem;text-transform:uppercase;line-height:.95;margin:4px 0 8px;padding-right:3rem}
+.mp p{font-size:12.5px;line-height:1.5}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);border:2px solid var(--ink);padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.mh{background:var(--ink);color:var(--paper)}
+.mh h2{font:900 clamp(2rem,6vw,3.6rem)/.94 var(--sr);text-transform:uppercase;text-shadow:3px 3px var(--red);margin:6px 0 10px}
+.mh .tg{color:var(--paper);margin:4px 0;font-size:12px}
+.ms{background:var(--red);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 0}
+.ms canvas{position:relative;z-index:1;display:block;height:min(42vh,300px);width:auto;max-width:100%}
+.kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
+.kt .bm{display:block;text-align:left;padding:.6rem .8rem;font-size:1.15rem}
+.kt .bm small{display:block;font:700 11px var(--mn);text-transform:none;margin-top:3px}
+.kt small i{font-style:normal;color:var(--red)}
+.ct2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:760px){.mg>*{grid-column:span 12}}
+
+/* ===== DIALOG OVERLAYS (Paket, Pairing, React CH, Dashboard, FAQ, QRIS, Auth) ===== */
+.ov{position:fixed;inset:0;z-index:45;background:rgba(9,9,9,.8);display:none;align-items:center;justify-content:center;padding:12px;overscroll-behavior:contain}
 .ov.on{display:flex}
-.ov .panel{width:100%;max-width:36rem;max-height:90vh;overflow:auto;padding:20px;overscroll-behavior:contain}
-.ov .panel.col{display:flex;flex-direction:column;padding:0;overflow:hidden}.bd2{overflow:auto;padding:20px;flex:1}
-.ov h2{font-size:2.2rem;margin-bottom:6px}
+.ov .panel{width:100%;max-width:38rem;max-height:90vh;overflow:auto;padding:20px;overscroll-behavior:contain}
+.ov .panel.col{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.bd2{overflow:auto;padding:20px;flex:1}
+.ov h2{font-size:2.1rem;margin-bottom:4px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.tg{font-size:12px;color:#444;margin:6px 0 10px;line-height:1.5}
+.tg{font-size:12px;color:#333;margin:6px 0 10px;line-height:1.5}
 .xb{padding:4px 12px;font-size:18px}
-.grp{margin-top:16px}.grp h3{font-size:1.4rem;margin-bottom:4px}.grp>p{font-size:12px;color:#444;margin-bottom:8px;line-height:1.4}
+.grp{margin-top:16px;padding-top:12px;border-top:2px dashed rgba(9,9,9,.22)}
+.grp:first-child{margin-top:8px;border-top:0;padding-top:0}
+.grp h3{font-size:1.4rem;margin-bottom:4px;color:var(--red)}
+.grp>p{font-size:12px;color:#333;margin-bottom:8px;line-height:1.4}
 .opts{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.opt{border:4px solid var(--ink);background:var(--paper);color:var(--ink);font:700 13px "Space Mono",monospace;padding:8px 12px;cursor:pointer;text-align:left;line-height:1.3}
-.opt em{display:block;font-style:normal;font-weight:400;font-size:11px}
-.opt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.sel{padding:12px 20px;border-top:4px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.sel[hidden]{display:none}.sel b{display:block}.sel span{font-size:12px}.sel .bm{padding:.5rem 1rem;font-size:1rem}
-.fi{display:block;width:100%;border:4px solid var(--ink);background:#fff;color:var(--ink);font:700 15px "Space Mono",monospace;padding:10px 12px;margin:8px 0}
-.btn{border:4px solid var(--ink);background:var(--paper);color:var(--ink);font:700 13px "Space Mono",monospace;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.04em;min-height:44px}
-.btn.p{background:var(--ink);color:var(--paper)}.btn:disabled{opacity:.5;cursor:progress}
-.code{font:400 2.6rem var(--dp);letter-spacing:.12em;text-align:center;background:var(--ink);color:var(--paper);padding:14px;margin:12px 0;user-select:all}
+.opt{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:700 12.5px var(--mn);padding:8px 12px;cursor:pointer;text-align:left;line-height:1.3;box-shadow:3px 3px 0 var(--ink)}
+.opt em{display:block;font-style:normal;font-weight:400;font-size:11px;opacity:.85}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+.sel{padding:12px 20px;border-top:4px solid var(--ink);background:var(--gold);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sel[hidden]{display:none}.sel b{display:block;font-size:14px}.sel span{font-size:12px;font-weight:700}
+.fi{display:block;width:100%;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 14px var(--mn);padding:10px 12px;margin:8px 0}
+.btn{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:700 12.5px var(--mn);padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;letter-spacing:.04em;min-height:44px;box-shadow:3px 3px 0 var(--ink)}
+.btn.p{background:var(--red);color:var(--paper)}
+.btn:disabled{opacity:.5;cursor:progress}
+.code{font:400 2.5rem var(--dp);letter-spacing:.12em;text-align:center;background:var(--ink);color:var(--gold);padding:14px;margin:12px 0;user-select:all}
 #prr img{display:block;margin:12px auto;border:4px solid var(--ink);background:#fff;padding:6px}
-.fq details{border:4px solid var(--ink);padding:10px 12px;margin-top:10px}.fq summary{cursor:pointer;font-weight:700}.fq p{margin-top:8px;font-size:13px;line-height:1.5}
-.dg{display:grid;gap:10px;margin-top:12px}
-#pm{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}#pm[hidden]{display:none}
-#pm .box{width:min(380px,100%);max-height:92vh;overflow:auto;padding:20px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink);font:700 13px "Space Mono",monospace}
-#pm h3{font:400 1.6rem var(--dp);text-transform:uppercase}
-#pm input[type=tel]{display:block;width:100%;box-sizing:border-box;min-height:46px;margin:12px 0;padding:0 12px;border:4px solid var(--ink);background:#fff;color:var(--ink);font:700 15px "Space Mono",monospace}
+.fq details{border:3px solid var(--ink);background:#fff;padding:10px 12px;margin-top:10px}
+.fq summary{cursor:pointer;font-weight:700}
+.fq p{margin-top:8px;font-size:12.5px;line-height:1.5}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+
+/* QRIS Modal */
+#pm{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}
+#pm[hidden]{display:none}
+#pm .box{width:min(390px,100%);max-height:92vh;overflow:auto;padding:20px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink);font:700 13px var(--mn)}
+#pm h3{font:400 1.65rem var(--dp);text-transform:uppercase;color:var(--red)}
+#pm input[type=tel]{display:block;width:100%;min-height:46px;margin:12px 0;padding:0 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 14px var(--mn)}
 #pm .row{display:flex;gap:8px;flex-wrap:wrap}
 #pm #qr{display:flex;justify-content:center;margin:12px 0;padding:10px;background:#fff;border:4px solid var(--ink)}
-#pm [hidden]{display:none!important}#pm #pst,#pm #pbs{margin:8px 0;min-height:1.2em;word-break:break-word;line-height:1.45}
-#pm #pfl{display:flex;width:100%;margin:10px 0;border-style:dashed}#pm #ppv{display:block;max-width:100%;max-height:220px;margin:10px auto;object-fit:contain;border:4px solid var(--ink)}
+#pm [hidden]{display:none!important}
+#pm #pst,#pm #pbs{margin:8px 0;min-height:1.2em;word-break:break-word;line-height:1.45}
+#pm #pfl{display:flex;width:100%;margin:10px 0;border-style:dashed}
+#pm #ppv{display:block;max-width:100%;max-height:220px;margin:10px auto;object-fit:contain;border:3px solid var(--ink)}
 #pm .pbn{margin:10px 0 4px;line-height:1.5;font-weight:400}
-#am{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72)}
+
+/* Auth Modal */
+#am{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}
 #am[hidden]{display:none}#am [hidden]{display:none!important}
-#am .box{position:relative;width:min(400px,100%);max-height:92vh;overflow:auto;padding:24px 20px 20px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink);font:700 13px "Space Mono",monospace}
-#amx{position:absolute;right:10px;top:10px;padding:2px 10px;font-size:16px}
-#am .amk{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d8202f}
+#am .box{position:relative;width:min(400px,100%);max-height:92vh;overflow:auto;padding:24px 20px 20px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--ink);font:700 13px var(--mn)}
+#amx{position:absolute;right:10px;top:10px;padding:4px 10px;font-size:15px}
+#am .amk{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 #amt{margin:6px 0 4px;font:400 2rem/1 var(--dp);text-transform:uppercase}
 #amd{margin:0 0 14px;font-weight:400;font-size:12px}#amd:empty{display:none}
-#agg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border:4px solid var(--ink);background:#fff;color:var(--ink);font:700 13px "Space Mono",monospace;cursor:pointer}
+#agg{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 13px var(--mn);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 #agg:disabled{opacity:.5;cursor:not-allowed}#agg svg{width:18px;height:18px;flex:none}
 #am .agn{margin:8px 0 0;font-size:11px;font-weight:400;text-align:center}
 #am .aor{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.15em}
 #am .aor::before,#am .aor::after{content:"";flex:1;height:2px;background:var(--ink)}
 #af label{display:block;margin-top:10px;font-size:12px}
-#af input{display:block;width:100%;box-sizing:border-box;min-height:46px;margin-top:6px;padding:0 12px;border:4px solid var(--ink);background:#fff;color:var(--ink);font:700 15px "Space Mono",monospace}
-#af input:focus{outline:3px solid #d8202f;outline-offset:1px}
+#af input{display:block;width:100%;min-height:46px;margin-top:6px;padding:0 12px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 14px var(--mn)}
 #af .pw{position:relative;display:block}#af .pw input{padding-right:84px}
-#apv{position:absolute;right:6px;top:calc(50% + 3px);transform:translateY(-50%);min-height:34px;padding:0 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 11px "Space Mono",monospace;cursor:pointer}
-#am .alink{border:0;background:none;padding:0;color:#d8202f;font:700 12px "Space Mono",monospace;cursor:pointer;text-decoration:underline}
+#apv{position:absolute;right:6px;top:calc(50% + 3px);transform:translateY(-50%);min-height:34px;padding:0 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 11px var(--mn);cursor:pointer}
+#am .alink{border:0;background:none;padding:0;color:var(--red);font:700 12px var(--mn);cursor:pointer;text-decoration:underline}
 #am .afg{display:block;margin:10px 0 0 auto}
-#asb{width:100%;margin-top:14px}#asb:disabled,#alo:disabled{opacity:.6;cursor:progress}
-#ams{min-height:1.2em;margin:12px 0 0;font-size:12px;color:#d8202f;word-break:break-word}#ams[data-ok="1"]{color:#1d6b3c}#ams:empty{display:none}
+#asb{width:100%;margin-top:14px}
+#ams{min-height:1.2em;margin:12px 0 0;font-size:12px;color:var(--red);word-break:break-word}#ams[data-ok="1"]{color:#1d6b3c}#ams:empty{display:none}
 #am .asw{margin:14px 0 0;text-align:center;font-size:12px;font-weight:400}
-#am .aacc{align-items:center;gap:14px;padding:12px;border:4px solid var(--ink);background:#fff;margin-bottom:14px}
+#am .aacc{align-items:center;gap:14px;padding:12px;border:3px solid var(--ink);background:#fff;margin-bottom:14px}
 #am .auv{flex:none;display:grid;place-items:center;width:50px;height:50px;overflow:hidden;background:var(--ink);color:var(--paper);font:400 1.4rem var(--dp)}
 #am .auv img{width:100%;height:100%;object-fit:cover}
-#am .aacc b{display:block}#am .aacc span{display:block;font-size:12px;word-break:break-all;font-weight:400}#am .aacc small{display:block;margin-top:2px;font-size:11px;font-weight:400}
+#am .aacc b,#am .aacc span,#am .aacc small{display:block}
+#am .aacc span{font-size:12px;word-break:break-all;font-weight:400}
+#am .aacc small{margin-top:2px;font-size:11px;font-weight:400}
 #alo{width:100%}
 #am .aacc,#alo,#am .sw-login,#am .sw-signup,#am .sw-forgot,#am .afg,#af .f-n{display:none}
 #am[data-mode=login] .sw-login,#am[data-mode=signup] .sw-signup,#am[data-mode=forgot] .sw-forgot,#am[data-mode=login] .afg,#am[data-mode=signup] .f-n{display:block}
@@ -129,194 +524,765 @@ html.mo,html.mo body,html.amo,html.amo body{overflow:hidden}
 #am:not([data-mode=login]):not([data-mode=signup]) .agw{display:none}
 #am[data-mode=forgot] .f-p,#am[data-mode=reset] .f-e,#am[data-mode=invite] .f-e,#am[data-mode=account] #af{display:none}
 #am[data-mode=reset] #amx,#am[data-mode=invite] #amx{display:none}
-#atst{position:fixed;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 62px));transform:translateX(-50%);z-index:100000;max-width:calc(100vw - 32px);padding:10px 16px;border:4px solid var(--paper);background:var(--ink);color:var(--paper);font:700 13px "Space Mono",monospace}
+#atst{position:fixed;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 62px));transform:translateX(-50%);z-index:100000;max-width:calc(100vw - 32px);padding:10px 16px;border:3px solid var(--paper);background:var(--ink);color:var(--paper);font:700 12.5px var(--mn)}
 #atst[hidden]{display:none}
-</style></head><body>
-<canvas id="cv"></canvas><canvas id="bl" aria-hidden="true"></canvas><div class="sz" aria-hidden="true"></div>
-<header id="hd" class="fixed nope"><span class="pi">RacielVIP</span><div><button class="pf" id="bdash" type="button" data-open="db">Dashboard</button><button class="pf" id="acc" type="button" aria-haspopup="dialog" aria-label="Masuk atau daftar">Masuk</button></div></header>
-<div id="hero" class="fixed nope"><div class="panel"><p class="pill">Sewa bot WhatsApp</p><h1 class="tk"><span class="gl" data-text="Raciel&#10;VIP">Raciel
-VIP</span></h1></div></div>
-<div id="ent" class="fixed"><button class="be"><span class="gl sc" data-text="Maju ▶">Maju ▶</span></button><span>atau gulir sendiri</span></div>
-<div id="dots" class="fixed nope"></div>
-<div id="hud" class="fixed nope"><button id="gb" class="panel" style="pointer-events:auto"><span class="dp">01</span><small>Gerbang<br>Lihat paket</small></button><div class="ct" style="pointer-events:auto"><button class="pf" id="bw" aria-label="Jalan otomatis">▶</button><button class="pf" id="bs" aria-label="Matikan suara">♪</button><button class="pf" id="bz1" aria-label="Zoom out">−</button><button class="pf" id="bz2" aria-label="Zoom in">+</button></div></div>
-<div id="end" class="fixed"><button class="be" id="ben" type="button" style="align-self:center"><span class="gl sc" data-text="Masuk">Masuk</span></button>
-<div class="panel row"><div><h2 class="dp"><span class="gl sc" data-text="Sampai di kuil.">Sampai di kuil.</span></h2><p class="s">Sewabot, jadibot, script, panel, dan title panel. Bayar lewat QRIS, harga mulai Rp4.000.</p></div><div class="wr"><button class="bm" id="bsh" type="button" data-open="sh">Paket</button><button class="bm" id="bpr" type="button" data-open="pr">Pairing</button></div></div>
-<div class="panel ctc"><span>Kontak admin</span><div class="wr"><a class="bm" href="https://wa.me/6283177383862" target="_blank" rel="noopener">WhatsApp</a><a class="bm" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Grup</a><a class="bm" href="https://whatsapp.com/channel/0029VbEU8Ud0lwgnwJnZlN18" target="_blank" rel="noopener">Channel</a></div></div></div>
-<div id="tip" class="fixed nope"></div>
-<div id="sh" class="ov" role="dialog" aria-modal="true" aria-label="Paket dan harga"><div class="panel col"><div class="bd2"><div class="hdr"><h2 class="dp">Paket &amp; harga</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div><p class="tg">Pilih paket, lalu bayar lewat QRIS. Nominal dikunci di server dan status pembayaran dicek otomatis.</p><div id="cat"></div></div>
-<div class="sel" id="isl" hidden><div><b id="in">-</b><span id="ip"></span></div><div class="wr"><button id="pq" class="bm" type="button">Bayar QRIS</button><a id="io" class="bm" href="#" target="_blank" rel="noopener">Pesan via WA</a></div></div></div></div>
+</style>
+</head>
+<body>
+<audio id="bgm" src="/bgm.mp3" loop preload="none"></audio>
+<canvas id="bl" aria-hidden="true"></canvas>
 
-<div id="pr" class="ov" role="dialog" aria-modal="true" aria-label="Pairing bot WhatsApp"><div class="panel"><div class="hdr"><h2 class="dp">Pairing bot</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
-<p class="tg">Sambungkan nomor WhatsApp kamu ke bot. Perlu masuk akun dan token dari pembelian paket Jadibot (1 hari pairing = 5 token; saldo tersisa dipakai otomatis, isi kolom token hanya saat menambah saldo). Setelah kode dimasukkan, halaman ini otomatis memberi tahu kalau sudah tersambung.</p>
-<input id="prn" class="fi" type="tel" inputmode="numeric" placeholder="Nomor WhatsApp, contoh 08123456789" autocomplete="tel">
-<input id="prt" class="fi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Token jadibot, contoh JB-ABCD-EFGH-JKMN-PQRS">
-<div class="wr"><button class="opt" id="prm1" type="button" aria-pressed="true">Kode pairing</button><button class="opt" id="prm2" type="button" aria-pressed="false">Scan QR</button></div>
-<div id="prr" hidden></div><p id="prs" class="tg" role="status" aria-live="polite"></p>
-<div class="wr"><button id="prg" class="btn p" type="button">Mulai pairing</button><button id="prc" class="btn" type="button" hidden>Batal</button></div></div></div>
+<!-- FIXED TOP BAR -->
+<header id="hd" class="fixed nope">
+  <span class="brand-tag"><b>RACIEL VIP</b> · EXPERIENCE</span>
+  <div class="nav-right">
+    <a class="pf grp-pill" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Grup WA</a>
+    <button class="pf" id="bdash" type="button" data-open="db">Dashboard</button>
+    <button class="pf" id="acc" type="button" aria-haspopup="dialog" aria-label="Masuk atau daftar">Masuk</button>
+  </div>
+</header>
 
-<div id="rc" class="ov" role="dialog" aria-modal="true" aria-label="React Channel"><div class="panel"><div class="hdr"><h2 class="dp">React CH</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
-<p class="tg">Reaksi emoji ke post saluran WhatsApp. Tempel link post, isi satu emoji, lalu kirim. Khusus member: masuk dulu dengan email atau Google.</p>
-<input id="rcu" class="fi" type="url" inputmode="url" placeholder="https://whatsapp.com/channel/xxxx/123" autocomplete="off">
-<input id="rce" class="fi" type="text" maxlength="8" placeholder="Emoji, contoh 🔥" autocomplete="off">
-<button id="rcb" class="btn p" type="button">Kirim reaksi</button><p id="rcs" class="tg" role="status"></p></div></div>
+<div id="stg" class="stg" aria-label="Tahap perjalanan"></div>
+<div id="dots" class="fixed nope" aria-hidden="true"></div>
 
-<div id="db" class="ov" role="dialog" aria-modal="true" aria-label="Dashboard"><div class="panel"><div class="hdr"><h2 class="dp">Dashboard</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
-<p class="tg" id="dbu">Belum masuk. Tap Masuk di pojok kanan atas.</p><p class="tg" id="dbo">Paket dipilih: belum ada</p>
-<div class="dg"><button class="bm" type="button" data-open="sh">Paket &amp; harga</button><button class="bm" type="button" data-open="pr">Pairing bot</button><button class="bm" type="button" data-open="rc">React CH</button><button class="bm" type="button" data-open="if">FAQ &amp; info</button></div></div></div>
+<!-- INTERACTIVE GRAPHIC-NOVEL SCROLLYTELLING VIEWPORT -->
+<main id="stage" aria-label=" Cerita Interaktif Raciel VIP">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <pattern id="hatchV" width="8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="8" height="8" fill="#f5f2ea"/>
+        <line x1="2" y1="0" x2="2" y2="8" stroke="#090909" stroke-width="1.6"/>
+        <line x1="6" y1="0" x2="6" y2="8" stroke="#090909" stroke-width="0.9"/>
+      </pattern>
+      <pattern id="hatchDense" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="#f5f2ea"/>
+        <line x1="1.5" y1="0" x2="1.5" y2="5" stroke="#090909" stroke-width="1.8"/>
+        <line x1="4" y1="0" x2="4" y2="5" stroke="#090909" stroke-width="1.2"/>
+      </pattern>
+      <pattern id="hatchRed" width="9" height="9" patternUnits="userSpaceOnUse">
+        <rect width="9" height="9" fill="#d9141e"/>
+        <line x1="3" y1="0" x2="3" y2="9" stroke="#090909" stroke-width="1.7"/>
+        <line x1="7" y1="0" x2="7" y2="9" stroke="#090909" stroke-width="0.9" stroke-opacity=".75"/>
+      </pattern>
+      <pattern id="robeGold" width="7" height="7" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#f4cf1a"/>
+        <line x1="3" y1="0" x2="3" y2="7" stroke="#090909" stroke-width="1.3"/>
+      </pattern>
+    </defs>
+  </svg>
 
-<div id="if" class="ov" role="dialog" aria-modal="true" aria-label="FAQ dan info"><div class="panel"><div class="hdr"><h2 class="dp">FAQ &amp; info</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
-<div class="fq"><details><summary>Apa beda sewabot dan jadibot?</summary><p>Sewabot aktif di grup WhatsApp kamu selama masa sewa. Jadibot berjalan lewat nomor WhatsApp kamu sendiri.</p></details>
-<details><summary>Apa itu panel Pterodactyl?</summary><p>Panel tempat kamu menjalankan bot sendiri. Pilih besar RAM dari 2 sampai 10 GB. Panel aktif 1 bulan dan bergaransi 20 harian.</p></details>
-<details><summary>Apa bedanya script No update dan Full update?</summary><p>No update memberi versi script saat kamu membelinya. Full update juga mendapat pembaruan berikutnya.</p></details>
-<details><summary>Bagaimana cara bayarnya?</summary><p>Pilih paket di Paket &amp; harga, lalu tekan Bayar QRIS. Setelah bayar, pembayaranmu dikonfirmasi otomatis; kirim bukti transfer hanya bila status tidak berubah. Detail lain disampaikan admin lewat chat WhatsApp.</p></details>
-<details><summary>Fitur apa saja yang ada di bot?</summary><p>Ada lebih dari 1.400 fitur dalam satu bot. Daftar lengkapnya bisa kamu tanyakan langsung ke admin.</p></details></div>
-<div class="wr" style="margin-top:14px"><a class="bm" href="https://t.me/ellnubet" target="_blank" rel="noopener">Telegram</a><a class="bm" href="https://raciel-vip.netlify.app/" target="_blank" rel="noopener">Website</a></div></div></div>
+  <!-- SCENE 1: Crimson Woodcut Door + Hand + Interactive White Orb Splash -->
+  <section class="scene active" id="sc1">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1440" height="900" fill="#d9141e"/>
+      <!-- Woodcut vertical crimson comic plank lines -->
+      <g stroke="#090909" fill="none" stroke-linecap="round">
+        <path d="M120 0 C108 310,95 620,82 900" stroke-width="5"/>
+        <path d="M290 0 C272 280,260 590,242 900" stroke-width="6"/>
+        <path d="M312 80 L300 420 M282 520 L268 890" stroke-width="2.2"/>
+        <path d="M530 0 C505 320,482 610,455 900" stroke-width="7"/>
+        <path d="M745 0 C726 300,704 610,685 900" stroke-width="5.5"/>
+        <path d="M975 0 C955 290,938 615,915 900" stroke-width="6.5"/>
+        <path d="M1195 0 C1180 320,1160 630,1142 900" stroke-width="5"/>
+        <path d="M1355 0 C1342 300,1328 630,1312 900" stroke-width="4"/>
+        <!-- Fine comic cross-grain -->
+        <path d="M180 140v190 M192 165v140 M410 460v260 M422 490v210 M620 90v240 M850 380v310 M864 410v250 M1080 120v230" stroke-width="2" opacity=".75"/>
+      </g>
+      <!-- White comic plaque strip on left (Nocturno signature bar) -->
+      <rect x="0" y="340" width="250" height="72" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+      <!-- Illustrated reaching comic hand -->
+      <g id="sc1Hand" transform="translate(0,0)">
+        <!-- Forearm & cuff -->
+        <path d="M1460 880 L1145 640 C1095 605,1050 580,1012 560 L1085 452 C1140 480,1260 560,1460 700 Z" fill="#efe4ce" stroke="#090909" stroke-width="5"/>
+        <!-- Sleeve dark cuff -->
+        <path d="M1330 595 L1195 705 L1460 905 L1460 690 Z" fill="#090909"/>
+        <path d="M1310 580 L1176 690 L1212 718 L1346 606 Z" fill="url(#hatchV)" stroke="#090909" stroke-width="4"/>
+        <!-- Hand & arched fingers reaching toward white orb -->
+        <path d="M1088 454 C1025 415,948 395,884 412 C840 424,805 456,796 476 C790 490,808 504,832 495 C862 484,896 468,935 474 C885 486,834 516,818 542 C808 558,828 570,852 558 C884 542,922 522,962 522 C922 544,892 574,888 594 C884 610,906 616,928 600 C956 578,986 558,1018 558 C972 586,930 618,906 646 C890 666,914 684,942 666 C982 640,1035 612,1102 618 L1155 648 Z" fill="#efe4ce" stroke="#090909" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Comic ink shading on palm & fingers -->
+        <path d="M940 475 C985 482,1025 505,1055 540 M962 522 C1002 530,1035 552,1062 582 M995 442 L1065 480 M1012 432 L1076 468" stroke="#090909" stroke-width="3"/>
+      </g>
+    </svg>
+    <canvas id="splashCv"></canvas>
+    <div id="hero" class="comic-plaque" style="left:clamp(16px,4vw,56px);top:clamp(92px,15vh,148px)">
+      <span class="kicker">Bab 01 · Gerbang Merah</span>
+      <h1>RACIEL VIP</h1>
+      <p>Katalog interaktif Sewabot, Jadibot, Panel Pterodactyl &amp; Script WhatsApp. Sentuh segel putih atau gulir layar.</p>
+    </div>
+    <button type="button" class="orb-btn" id="orb1" style="left:51%;top:50%;transform:translate(-50%,-50%)" aria-label="Pecahkan segel merah">SENTUH</button>
+  </section>
 
-<div id="pm" hidden role="dialog" aria-modal="true" aria-label="Pembayaran QRIS"><div class="box"><h3 id="pt">Bayar QRIS</h3><div id="pp"></div>
-<div id="pmain">
-<input id="pw" type="tel" inputmode="numeric" placeholder="Nomor WhatsApp kamu, contoh 08123456789" autocomplete="tel">
-<div id="qr" hidden></div><div id="pst" aria-live="polite"></div>
-<div class="row"><button id="pgo" class="btn p" type="button">Buat QRIS</button><a id="pwa" class="btn" href="#" target="_blank" rel="noopener" hidden>Chat admin</a><button id="psb" class="btn" type="button">Saya sudah bayar</button><button id="pcl" class="btn" type="button">Tutup</button></div></div>
-<div id="pbkt" hidden>
-<p class="pbn">Unggah screenshot bukti transfer, lalu kirim ke admin.</p>
-<label id="pfl" class="btn" for="pfi">Pilih screenshot bukti</label>
-<input id="pfi" type="file" accept="image/*" hidden>
-<img id="ppv" alt="Pratinjau bukti transfer" hidden>
-<div id="pbs" aria-live="polite"></div>
-<div class="row"><button id="pbsend" class="btn p" type="button">Kirim bukti ke admin</button><a id="pbl" class="btn" href="#" target="_blank" rel="noopener" hidden>Buka WhatsApp admin</a><button id="pbb" class="btn" type="button">Kembali</button></div>
+  <!-- SCENE 2: Stark White Hatched Pillars + Giant Crimson Moon + Dark Hooded Silhouette -->
+  <section class="scene" id="sc2">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1440" height="900" fill="#f5f2ea"/>
+      <!-- Left & right towering hatched classical pillars -->
+      <rect x="0" y="0" width="230" height="900" fill="url(#hatchDense)" stroke="#090909" stroke-width="5"/>
+      <rect x="230" y="0" width="70" height="900" fill="url(#hatchV)" stroke="#090909" stroke-width="4"/>
+      <rect x="1210" y="0" width="230" height="900" fill="url(#hatchDense)" stroke="#090909" stroke-width="5"/>
+      <rect x="1140" y="0" width="70" height="900" fill="url(#hatchV)" stroke="#090909" stroke-width="4"/>
+      <!-- Horizontal stone lintels -->
+      <rect x="0" y="425" width="1440" height="50" fill="#f5f2ea" stroke="#090909" stroke-width="5"/>
+      <!-- Outer white ring + Giant Crimson Sun/Moon -->
+      <circle cx="720" cy="445" r="415" fill="#f5f2ea" stroke="#090909" stroke-width="6"/>
+      <circle id="sc2Moon" cx="720" cy="445" r="356" fill="#d9141e" stroke="#090909" stroke-width="5"/>
+      <!-- Drifting crimson ink mist -->
+      <path d="M560 280 C660 260,810 265,920 290" stroke="#8e0b12" stroke-width="18" stroke-linecap="round" opacity=".45"/>
+      <!-- Mysterious dark silhouette inside crimson circle -->
+      <g id="sc2Fig">
+        <path d="M540 805 C565 650,608 535,655 488 C646 440,664 368,708 362 C752 356,775 420,768 482 C832 528,885 655,912 805 Z" fill="#090909"/>
+        <!-- Wind-blown hair strands -->
+        <path d="M754 392 C805 385,848 400,884 388 M760 412 C818 410,860 426,902 418 M756 432 C798 435,838 448,870 444" stroke="#090909" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- Bottom comic pedestal flourishes -->
+      <path d="M220 900 C250 820,340 815,390 900 M1050 900 C1100 815,1190 820,1220 900" fill="#f5f2ea" stroke="#090909" stroke-width="5"/>
+    </svg>
+    <div class="comic-plaque" style="left:clamp(24px,16vw,250px);bottom:clamp(76px,15vh,145px)">
+      <span class="kicker">Bab 02 · Bayangan Otomatis</span>
+      <h2>1.400+ FITUR AKTIF</h2>
+      <p>Bayar QRIS langsung auto-acc 24 jam. Token Jadibot, Pairing kode/QR, sampai React Channel berjalan di satu sistem.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 3: Crimson Fluted Pillars + Manga Eyes Cut-In + Yellow Cloak Figure -->
+  <section class="scene" id="sc3">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1440" height="900" fill="#d9141e"/>
+      <!-- Shadow crown at top -->
+      <path d="M0 0 H1440 V190 C1320 120,1240 210,1120 145 C1010 90,910 200,780 140 C650 85,550 205,420 140 C280 80,160 200,0 135 Z" fill="#090909"/>
+      <!-- Perspective crimson fluted pillars left & right -->
+      <g stroke="#090909" stroke-width="4">
+        <rect x="30" y="90" width="150" height="810" fill="url(#hatchRed)"/>
+        <rect x="210" y="130" width="125" height="770" fill="url(#hatchRed)"/>
+        <rect x="365" y="175" width="98" height="725" fill="url(#hatchRed)"/>
+        <rect x="1260" y="90" width="150" height="810" fill="url(#hatchRed)"/>
+        <rect x="1105" y="130" width="125" height="770" fill="url(#hatchRed)"/>
+        <rect x="977" y="175" width="98" height="725" fill="url(#hatchRed)"/>
+      </g>
+      <!-- Distant altar with 3 glowing bottles -->
+      <rect x="520" y="650" width="400" height="36" fill="#8e0b12" stroke="#090909" stroke-width="4"/>
+      <rect x="650" y="686" width="140" height="120" fill="#090909"/>
+      <rect x="692" y="596" width="14" height="54" fill="#29c5f6" stroke="#090909" stroke-width="2.5"/>
+      <rect x="714" y="592" width="14" height="58" fill="#55e047" stroke="#090909" stroke-width="2.5"/>
+      <rect x="736" y="596" width="14" height="54" fill="#f4cf1a" stroke="#090909" stroke-width="2.5"/>
+
+      <!-- Yellow-robed traveler walking from behind -->
+      <g id="sc3Walker" transform="translate(0,10)">
+        <path d="M460 900 L508 668 C525 636,568 622,600 622 C632 622,675 636,692 668 L740 900 Z" fill="url(#robeGold)" stroke="#090909" stroke-width="5"/>
+        <!-- Head & dark hair from behind -->
+        <path d="M556 635 C556 548,576 510,600 510 C624 510,644 548,644 635 C625 648,575 648,556 635 Z" fill="#090909"/>
+      </g>
+
+      <!-- MANGA EYES HORIZONTAL CUT-IN PANEL (slides dynamically on scroll) -->
+      <g id="sc3EyesPanel">
+        <rect x="290" y="540" width="860" height="270" fill="#f5f2ea" stroke="#090909" stroke-width="8"/>
+        <!-- Manga ink speed/brow lines -->
+        <path d="M310 560 L440 610 M315 595 L410 625 M1130 560 L990 610 M1125 595 L1020 625" stroke="#090909" stroke-width="4"/>
+        <path d="M350 618 C435 585,545 598,625 638" stroke="#090909" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M1090 618 C1005 585,895 598,815 638" stroke="#090909" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <!-- Left eye -->
+        <path d="M380 672 C435 628,535 630,592 676 C540 716,438 716,380 672 Z" fill="#ffffff" stroke="#090909" stroke-width="6"/>
+        <!-- Right eye -->
+        <path d="M848 676 C905 630,1005 628,1060 672 C1002 716,900 716,848 676 Z" fill="#ffffff" stroke="#090909" stroke-width="6"/>
+        <!-- Tracking irises -->
+        <g id="sc3Pupils">
+          <circle cx="492" cy="672" r="31" fill="#7a6848" stroke="#090909" stroke-width="5"/>
+          <circle cx="492" cy="672" r="13" fill="#090909"/>
+          <circle cx="481" cy="661" r="6" fill="#ffffff"/>
+          <circle cx="948" cy="672" r="31" fill="#7a6848" stroke="#090909" stroke-width="5"/>
+          <circle cx="948" cy="672" r="13" fill="#090909"/>
+          <circle cx="937" cy="661" r="6" fill="#ffffff"/>
+        </g>
+        <!-- Nose bridge hatching -->
+        <path d="M700 565v220 M718 590v180 M735 640v120" stroke="#090909" stroke-width="2.4" opacity=".65"/>
+      </g>
+    </svg>
+    <div class="comic-plaque" style="right:clamp(18px,4vw,54px);top:clamp(88px,14vh,136px)">
+      <span class="kicker">Bab 03 · Lorong Kuil</span>
+      <h2>PILIH JALURMU</h2>
+      <p>Setiap pilar menyimpan akses VIP: sewa grup instan, bot di nomormu sendiri, atau server Pterodactyl pribadi.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 4: The 3 Interactive Comic Bottles + Golden Pouring Scene -->
+  <section class="scene" id="sc4">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Left half: Hatched comic shelf with 3 vibrant bottles; Right half: Crimson Golden Pour -->
+      <rect x="0" y="0" width="740" height="900" fill="url(#hatchV)"/>
+      <rect x="740" y="0" width="700" height="900" fill="#d9141e"/>
+      <line x1="740" y1="0" x2="740" y2="900" stroke="#090909" stroke-width="8"/>
+
+      <!-- Shelf ledge on left panel -->
+      <rect x="0" y="610" width="740" height="58" fill="#f5f2ea" stroke="#090909" stroke-width="6"/>
+      <rect x="0" y="668" width="740" height="232" fill="#090909"/>
+      <rect x="28" y="696" width="684" height="170" fill="#d9141e" stroke="#f5f2ea" stroke-width="4"/>
+
+      <!-- Bottle 1: CYAN (Sewabot & Jadibot) -->
+      <g transform="translate(115,120)">
+        <rect x="32" y="0" width="46" height="26" rx="4" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+        <rect x="38" y="26" width="34" height="58" fill="#efe9dc" stroke="#090909" stroke-width="4"/>
+        <rect x="10" y="84" width="90" height="406" rx="18" fill="#29c5f6" stroke="#090909" stroke-width="5"/>
+        <rect x="22" y="102" width="14" height="365" rx="6" fill="#ffffff" opacity=".55"/>
+        <rect x="10" y="250" width="90" height="68" fill="#090909"/>
+        <text x="55" y="291" text-anchor="middle" fill="#f5f2ea" font-family="Anton,sans-serif" font-size="22" letter-spacing="1">SEWA</text>
+      </g>
+      <!-- Bottle 2: NEON GREEN (Pairing & React CH) -->
+      <g transform="translate(315,120)">
+        <rect x="32" y="0" width="46" height="26" rx="4" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+        <rect x="38" y="26" width="34" height="58" fill="#efe9dc" stroke="#090909" stroke-width="4"/>
+        <rect x="10" y="84" width="90" height="406" rx="18" fill="#55e047" stroke="#090909" stroke-width="5"/>
+        <rect x="22" y="102" width="14" height="365" rx="6" fill="#ffffff" opacity=".55"/>
+        <rect x="10" y="250" width="90" height="68" fill="#090909"/>
+        <text x="55" y="291" text-anchor="middle" fill="#f5f2ea" font-family="Anton,sans-serif" font-size="22" letter-spacing="1">PAIR</text>
+      </g>
+      <!-- Bottle 3: GOLD YELLOW (Panel & Script) -->
+      <g transform="translate(515,120)">
+        <rect x="32" y="0" width="46" height="26" rx="4" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+        <rect x="38" y="26" width="34" height="58" fill="#efe9dc" stroke="#090909" stroke-width="4"/>
+        <rect x="10" y="84" width="90" height="406" rx="18" fill="#f4cf1a" stroke="#090909" stroke-width="5"/>
+        <rect x="22" y="102" width="14" height="365" rx="6" fill="#ffffff" opacity=".6"/>
+        <rect x="10" y="250" width="90" height="68" fill="#090909"/>
+        <text x="55" y="291" text-anchor="middle" fill="#f5f2ea" font-family="Anton,sans-serif" font-size="22" letter-spacing="1">PANEL</text>
+      </g>
+
+      <!-- RIGHT PANEL: Tilted Yellow Bottle Pouring Golden Stream into Coupe Glass -->
+      <g id="sc4PourGroup">
+        <!-- Pouring golden liquid stream -->
+        <path id="pourStream" d="M1132 345 Q1165 450,1158 585" stroke="#f4cf1a" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M1132 345 Q1165 450,1158 585" stroke="#090909" stroke-width="3" stroke-dasharray="14 10" fill="none"/>
+        <!-- Tilted bottle & comic hand -->
+        <g transform="translate(955,335) rotate(-24)">
+          <rect x="-180" y="-44" width="255" height="88" rx="16" fill="#f4cf1a" stroke="#090909" stroke-width="5"/>
+          <rect x="-55" y="-44" width="54" height="88" fill="#090909"/>
+          <rect x="75" y="-20" width="76" height="40" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+          <rect x="151" y="-25" width="18" height="50" rx="4" fill="#efe9dc" stroke="#090909" stroke-width="4"/>
+          <!-- Hand gripping bottle -->
+          <path d="M-240 -95 L-95 -52 C-68 -44,-58 -18,-74 4 L-125 18 L-240 -25 Z" fill="#f2eadb" stroke="#090909" stroke-width="5"/>
+        </g>
+        <!-- Coupe cocktail glass at bottom -->
+        <path d="M1055 578 L1260 578 L1172 678 L1144 678 Z" fill="#f5f2ea" stroke="#090909" stroke-width="5"/>
+        <path d="M1076 596 L1239 596 L1168 670 L1148 670 Z" fill="#f4cf1a"/>
+        <rect x="1150" y="678" width="16" height="120" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+        <rect x="1102" y="798" width="112" height="14" rx="5" fill="#f5f2ea" stroke="#090909" stroke-width="4"/>
+      </g>
+    </svg>
+    <button type="button" class="orb-btn" data-open="sh" style="left:86%;top:43%;transform:translate(-50%,-50%)" aria-label="Buka katalog paket">PAKET</button>
+    <div class="bottle-bar">
+      <button type="button" class="btl-card" data-open="sh">
+        <span class="dot" style="background:var(--cyan)"></span><b>Sewabot &amp; Jadibot</b>
+        <small>Mulai Rp3.000 · QRIS Auto-Acc &amp; Token otomatis</small>
+      </button>
+      <button type="button" class="btl-card" data-open="pr">
+        <span class="dot" style="background:var(--green)"></span><b>Pairing &amp; React CH</b>
+        <small>Tautkan WA via Kode/QR &amp; reaksi emoji saluran</small>
+      </button>
+      <button type="button" class="btl-card" data-open="sh">
+        <span class="dot" style="background:var(--gold)"></span><b>Panel &amp; Script</b>
+        <small>RAM 2–10 GB mulai Rp4.000 · Full Update Script</small>
+      </button>
+    </div>
+  </section>
+
+  <!-- SCENE 5: Explosive White Ink-Burst Freefall in Pitch Void -->
+  <section class="scene" id="sc5">
+    <svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <rect width="1440" height="900" fill="#090909"/>
+      <!-- Jagged white manga explosion speed-burst -->
+      <polygon points="180,0 1120,0 1040,140 1260,210 1090,370 1310,540 1080,650 1240,900 320,900 430,700 210,590 390,430 190,260 360,130" fill="#f5f2ea"/>
+      <!-- Dynamic speed lines around burst -->
+      <g stroke="#090909" stroke-width="4">
+        <line x1="250" y1="90" x2="480" y2="220"/>
+        <line x1="1170" y1="150" x2="940" y2="280"/>
+        <line x1="260" y1="680" x2="510" y2="560"/>
+        <line x1="1180" y1="760" x2="930" y2="610"/>
+        <line x1="720" y1="30" x2="720" y2="155"/>
+        <line x1="740" y1="745" x2="740" y2="880"/>
+      </g>
+      <!-- Freefalling Yellow-Robed Character in center -->
+      <g id="sc5Faller" transform="translate(720,450)">
+        <!-- Flowing yellow cloak -->
+        <path d="M-95,35 C-150,-25 -85,-110 -15,-75 C45,-120 155,-95 195,-145 C215,-85 165,-10 95,15 C45,65 15,135 -35,165 C-75,130 -65,70 -95,35 Z" fill="#f4cf1a" stroke="#090909" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Inner dark suit & limbs -->
+        <path d="M-45,-35 L35,-15 L15,95 L-30,135 L-55,75 Z" fill="#090909"/>
+        <!-- Tumbling hair strands -->
+        <path d="M-38,-72 C-68,-125 -52,-168 -18,-192 M-22,-75 C-38,-132 -15,-175 14,-196 M-6,-72 C-8,-125 18,-160 42,-175" stroke="#090909" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="88" cy="95" r="22" fill="none" stroke="#090909" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="comic-plaque" style="right:clamp(20px,5vw,72px);top:clamp(90px,14vh,138px)">
+      <span class="kicker">Bab 05 · Terjun ke Inti</span>
+      <h2>TANPA RIBET</h2>
+      <p>Tinggal pilih paket, scan QRIS, dan bot langsung meluncur ke grup atau nomor WhatsApp milikmu.</p>
+    </div>
+  </section>
+
+  <!-- SCENE 6: Climax "RACIEL VIP EXPERIENCE" + Classical Colonnade + Full Interactive Controls -->
+  <section class="scene" id="sc6">
+    <div class="sc6-top">
+      <svg class="sc6-slashes" viewBox="0 0 1440 450" preserveAspectRatio="none">
+        <path d="M510 38 L465 92 M980 44 L920 112 M620 330 L575 392 M945 275 L1035 215 M355 250 L318 295" stroke="#f5f2ea" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="995,345 1022,345 1030,398 990,398" fill="#f5f2ea"/>
+      </svg>
+      <p class="exp-kicker">KATALOG RESMI · BOT WHATSAPP &amp; PANEL</p>
+      <h2 class="exp-title">RACIEL VIP<span>EXPERIENCE</span></h2>
+    </div>
+    <div class="sc6-colonnade">
+      <svg class="sc6-pillars-bg" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <!-- Classical white stone entablature & columns with crimson archways -->
+        <rect x="0" y="0" width="1440" height="86" fill="url(#hatchV)" stroke="#090909" stroke-width="4"/>
+        <rect x="0" y="86" width="1440" height="374" fill="#d9141e"/>
+        <!-- White hatched classical pillars across width -->
+        <g fill="url(#hatchDense)" stroke="#090909" stroke-width="5">
+          <rect x="40" y="86" width="130" height="374"/>
+          <rect x="310" y="86" width="130" height="374"/>
+          <rect x="585" y="86" width="130" height="374"/>
+          <rect x="860" y="86" width="130" height="374"/>
+          <rect x="1135" y="86" width="130" height="374"/>
+          <rect x="1340" y="86" width="100" height="374"/>
+        </g>
+      </svg>
+
+      <div id="end">
+        <div class="portal-card">
+          <div>
+            <h2>GERBANG RACIEL VIP TERBUKA</h2>
+            <p class="s">Sewabot, Jadibot, Script, Panel Pterodactyl (2–10 GB), dan Title Panel. Pembayaran QRIS dicek otomatis mulai Rp3.000.</p>
+          </div>
+          <div class="wr">
+            <button class="be" id="bisi" type="button">Masuk ke Isi ▶</button>
+            <button class="bm red-cta" id="bsh" type="button" data-open="sh">Paket &amp; QRIS</button>
+            <button class="bm" id="bpr" type="button" data-open="pr">Pairing Bot</button>
+            <button class="bm" type="button" data-open="rc">React CH</button>
+            <button class="bm" id="ben" type="button">Login Akun</button>
+          </div>
+        </div>
+        <div class="portal-card" style="padding:12px 20px">
+          <span style="font:700 11px var(--mn);letter-spacing:.14em;text-transform:uppercase">Komunitas &amp; Kontak Resmi</span>
+          <div class="wr">
+            <a class="bm wa-grp" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Join Grup WA</a>
+            <a class="bm" href="https://wa.me/6283177383862" target="_blank" rel="noopener">WA Admin</a>
+            <a class="bm" href="https://whatsapp.com/channel/0029VbEU8Ud0lwgnwJnZlN18" target="_blank" rel="noopener">Channel WA</a>
+            <a class="bm" href="https://t.me/ellnubet" target="_blank" rel="noopener">Telegram</a>
+            <button class="bm" type="button" data-open="if">FAQ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCROLL TRACK -->
+<div class="scroll-track" aria-hidden="true"></div>
+
+<!-- BOTTOM FIXED CONTROLS -->
+<div id="ent" class="fixed">
+  <button class="be" id="btnStart" type="button">Mulai Cerita ▶</button>
+  <span>atau gulir layar</span>
 </div>
-</div></div>
 
-<div id="am" hidden role="dialog" aria-modal="true" aria-labelledby="amt" data-mode="login"><div class="box" data-lenis-prevent>
-<button id="amx" class="pf" type="button" aria-label="Tutup">✕</button>
-<p class="amk">Raciel VIP</p><h3 id="amt">Masuk</h3><p id="amd"></p>
-<div class="aacc"><div id="auv" class="auv" aria-hidden="true"></div><div><b id="aun"></b><span id="aue"></span><small id="aup"></small></div></div>
-<div class="agw"><button id="agg" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Lanjut dengan Google</button>
-<p id="agn" class="agn" hidden>Login Google belum diaktifkan admin. Pakai email dan password dulu.</p>
-<div class="aor">atau pakai email</div></div>
-<form id="af" novalidate>
-<label class="f-n" for="an">Nama (opsional)<input id="an" type="text" autocomplete="name" maxlength="60" placeholder="Nama kamu"></label>
-<label class="f-e" for="ae">Email<input id="ae" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@gmail.com"></label>
-<label class="f-p" for="ap">Password<span class="pw"><input id="ap" type="password" autocomplete="current-password" placeholder="Password"><button id="apv" type="button" aria-pressed="false" aria-controls="ap">Lihat</button></span></label>
-<button type="button" class="alink afg" data-go="forgot">Lupa password?</button>
-<button id="asb" class="btn p" type="submit">Masuk</button>
-</form>
-<p id="ams" role="status" aria-live="polite"></p>
-<button id="alo" class="btn" type="button">Keluar</button>
-<p class="asw sw-login">Belum punya akun? <button type="button" class="alink" data-go="signup">Daftar</button></p>
-<p class="asw sw-signup">Sudah punya akun? <button type="button" class="alink" data-go="login">Masuk</button></p>
-<p class="asw sw-forgot"><button type="button" class="alink" data-go="login">← Kembali ke Masuk</button></p>
-</div></div>
+<div id="hud" class="fixed">
+  <button id="gb" type="button">
+    <span class="dp" id="gbNum">01</span>
+    <small id="gbLbl">Segel Merah<br>Lihat Paket</small>
+  </button>
+  <div class="ct">
+    <button class="pf" id="bw" type="button" aria-label="Jalan otomatis">▶</button>
+    <button class="pf" id="bs" type="button" aria-label="Suara">♪</button>
+  </div>
+</div>
+
+<!-- FULL MANGA DASHBOARD (#isi) -->
+<section id="isi" class="fixed" aria-label="Isi Raciel VIP: dashboard semua fitur" hidden>
+  <div class="iw" aria-hidden="true"></div>
+  <div class="it">
+    <button id="isb" class="pf" type="button">◀ Cerita Komik</button>
+    <span class="stg" id="stg2" aria-label="Tahap perjalanan"></span>
+    <div class="wr">
+      <a class="pf grp-pill" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Grup WA</a>
+      <button id="ilg" class="pf" type="button">Login</button>
+    </div>
+  </div>
+  <div class="ib" data-lenis-prevent>
+    <div class="mg">
+      <article class="mp mh c8" data-sfx="VIP!">
+        <span class="pill">Bab Penuh · Dashboard VIP</span>
+        <h2>RACIEL VIP<br>EXPERIENCE</h2>
+        <p class="tg" id="isu">Belum masuk. Tap Login untuk memakai Pairing Bot dan React CH.</p>
+        <p class="tg" id="iso">Paket dipilih: belum ada</p>
+        <div class="wr" style="margin-top:12px">
+          <button class="bm red-cta" type="button" data-open="sh">Katalog &amp; QRIS</button>
+          <button class="bm" type="button" data-open="pr">Pairing Bot</button>
+          <button class="bm" type="button" data-open="rc">React CH</button>
+          <a class="bm wa-grp" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Join Grup WA</a>
+        </div>
+      </article>
+      <article class="mp ms c4" data-sfx="AURA" aria-hidden="true">
+        <canvas id="isw" width="399" height="802"></canvas>
+      </article>
+      <article class="mp c12" data-sfx="BAM!">
+        <span class="nm">01</span>
+        <h3>Katalog Paket Resmi</h3>
+        <p>Pilih kategori layanan di bawah, lalu bayar instan lewat QRIS otomatis.</p>
+        <div class="kt">
+          <button class="bm" type="button" data-open="sh" data-grp="Sewabot">Sewabot<small>Mulai <i>Rp5.000</i></small></button>
+          <button class="bm" type="button" data-open="sh" data-grp="Jadibot">Jadibot<small>Mulai <i>Rp3.000</i></small></button>
+          <button class="bm" type="button" data-open="sh" data-grp="Script">Script<small>Mulai <i>Rp25.000</i></small></button>
+          <button class="bm" type="button" data-open="sh" data-grp="Panel">Panel<small>Mulai <i>Rp4.000</i></small></button>
+          <button class="bm" type="button" data-open="sh" data-grp="Title Panel">Title Panel<small>Mulai <i>Rp20.000</i></small></button>
+        </div>
+      </article>
+      <button class="mp c4" type="button" data-open="pr" data-sfx="LINK">
+        <span class="nm">02</span><h3>Pairing Bot</h3>
+        <p>Sambungkan nomor WhatsApp ke bot lewat kode pairing 8 digit atau Scan QR (1 hari = 5 token Jadibot).</p>
+      </button>
+      <button class="mp c4" type="button" data-open="rc" data-sfx="POP!">
+        <span class="nm">03</span><h3>React CH</h3>
+        <p>Kirim reaksi emoji otomatis ke postingan saluran/channel WhatsApp khusus member.</p>
+      </button>
+      <button class="mp c4" type="button" data-open="if" data-sfx="FAQ">
+        <span class="nm">04</span><h3>FAQ &amp; Info</h3>
+        <p>Penjelasan lengkap Sewabot, Jadibot, Panel Pterodactyl, Script, dan alur QRIS.</p>
+      </button>
+      <button class="mp c4" type="button" id="ilg2" data-sfx="KEY">
+        <span class="nm">05</span><h3>Akun Member</h3>
+        <p>Masuk atau daftar lewat Google maupun Email untuk menyimpan saldo token Jadibot.</p>
+      </button>
+      <button class="mp c4" type="button" data-open="sh" data-sfx="QRIS">
+        <span class="nm">06</span><h3>Bayar QRIS Auto-Acc</h3>
+        <p>Nominal dikunci aman di server, dicek otomatis tanpa perlu tunggu manual.</p>
+      </button>
+      <article class="mp c4" data-sfx="WA!">
+        <span class="nm">07</span><h3>Grup &amp; Admin</h3>
+        <div class="ct2">
+          <a class="bm wa-grp" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Grup WA</a>
+          <a class="bm" href="https://wa.me/6283177383862" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="bm" href="https://whatsapp.com/channel/0029VbEU8Ud0lwgnwJnZlN18" target="_blank" rel="noopener">Channel</a>
+          <a class="bm" href="https://t.me/ellnubet" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DIALOGS -->
+<div id="sh" class="ov" role="dialog" aria-modal="true" aria-label="Paket dan harga">
+  <div class="panel col">
+    <div class="bd2">
+      <div class="hdr"><h2 class="dp">Paket &amp; Harga</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
+      <p class="tg">Pilih paket, lalu bayar lewat QRIS. Nominal dikunci di server dan status pembayaran dicek otomatis.</p>
+      <div id="cat"></div>
+    </div>
+    <div class="sel" id="isl" hidden>
+      <div><b id="in">-</b><span id="ip"></span></div>
+      <div class="wr">
+        <button id="pq" class="bm red-cta" type="button">Bayar QRIS</button>
+        <a id="io" class="bm" href="#" target="_blank" rel="noopener">Pesan via WA</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pr" class="ov" role="dialog" aria-modal="true" aria-label="Pairing bot WhatsApp">
+  <div class="panel">
+    <div class="hdr"><h2 class="dp">Pairing Bot</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
+    <p class="tg">Sambungkan nomor WhatsApp kamu ke bot. Perlu masuk akun dan token dari pembelian paket Jadibot (1 hari pairing = 5 token; saldo tersisa dipakai otomatis).</p>
+    <input id="prn" aria-label="Nomor WhatsApp" class="fi" type="tel" inputmode="numeric" placeholder="Nomor WhatsApp, contoh 08123456789" autocomplete="tel">
+    <input id="prt" aria-label="Token jadibot" class="fi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Token jadibot, contoh JB-ABCD-EFGH-JKMN-PQRS">
+    <div class="wr">
+      <button class="opt" id="prm1" type="button" aria-pressed="true">Kode pairing</button>
+      <button class="opt" id="prm2" type="button" aria-pressed="false">Scan QR</button>
+    </div>
+    <div id="prr" hidden></div>
+    <p id="prs" class="tg" role="status" aria-live="polite"></p>
+    <div class="wr">
+      <button id="prg" class="btn p" type="button">Mulai Pairing</button>
+      <button id="prc" class="btn" type="button" hidden>Batal</button>
+    </div>
+  </div>
+</div>
+
+<div id="rc" class="ov" role="dialog" aria-modal="true" aria-label="React Channel">
+  <div class="panel">
+    <div class="hdr"><h2 class="dp">React CH</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
+    <p class="tg">Reaksi emoji ke post saluran WhatsApp. Tempel link post, isi satu emoji, lalu kirim. Khusus member: masuk dulu dengan email atau Google.</p>
+    <input id="rcu" aria-label="Link channel WhatsApp" class="fi" type="url" inputmode="url" placeholder="https://whatsapp.com/channel/xxxx/123" autocomplete="off">
+    <input id="rce" aria-label="Emoji reaksi" class="fi" type="text" maxlength="8" placeholder="Emoji, contoh 🔥" autocomplete="off">
+    <button id="rcb" class="btn p" type="button">Kirim Reaksi</button>
+    <p id="rcs" class="tg" role="status"></p>
+  </div>
+</div>
+
+<div id="db" class="ov" role="dialog" aria-modal="true" aria-label="Dashboard">
+  <div class="panel">
+    <div class="hdr"><h2 class="dp">Dashboard RACIEL VIP</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
+    <p class="tg" id="dbu">Belum masuk. Tap Masuk di pojok kanan atas.</p>
+    <p class="tg" id="dbo">Paket dipilih: belum ada</p>
+    <div class="dg">
+      <button class="bm red-cta" type="button" data-open="sh">Paket &amp; Harga</button>
+      <button class="bm" type="button" data-open="pr">Pairing Bot</button>
+      <button class="bm" type="button" data-open="rc">React CH</button>
+      <button class="bm" type="button" data-open="if">FAQ &amp; Info</button>
+      <a class="bm wa-grp" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Join Grup WA</a>
+      <a class="bm" href="https://wa.me/6283177383862" target="_blank" rel="noopener">WA Admin</a>
+    </div>
+  </div>
+</div>
+
+<div id="if" class="ov" role="dialog" aria-modal="true" aria-label="FAQ dan info">
+  <div class="panel">
+    <div class="hdr"><h2 class="dp">FAQ &amp; Info</h2><button class="pf xb" type="button" data-close aria-label="Tutup">×</button></div>
+    <div class="fq">
+      <details><summary>Apa beda sewabot dan jadibot?</summary><p>Sewabot aktif di grup WhatsApp kamu selama masa sewa. Jadibot berjalan lewat nomor WhatsApp kamu sendiri.</p></details>
+      <details><summary>Apa itu panel Pterodactyl?</summary><p>Panel tempat kamu menjalankan bot sendiri. Pilih besar RAM dari 2 sampai 10 GB. Panel aktif 1 bulan dan bergaransi 20 harian.</p></details>
+      <details><summary>Apa bedanya script No update dan Full update?</summary><p>No update memberi versi script saat kamu membelinya. Full update juga mendapat pembaruan berikutnya.</p></details>
+      <details><summary>Bagaimana cara bayarnya?</summary><p>Pilih paket di Paket &amp; Harga, lalu tekan Bayar QRIS. Setelah bayar, pembayaranmu dikonfirmasi otomatis; kirim bukti transfer hanya bila status tidak berubah.</p></details>
+      <details><summary>Fitur apa saja yang ada di bot?</summary><p>Ada lebih dari 1.400 fitur dalam satu bot. Gabung ke Grup WA resmi atau tanyakan langsung ke admin.</p></details>
+    </div>
+    <div class="wr" style="margin-top:14px">
+      <a class="bm wa-grp" href="https://chat.whatsapp.com/F4bNKSqzyR28zbhmF1j7YS" target="_blank" rel="noopener">Grup WhatsApp</a>
+      <a class="bm" href="https://t.me/ellnubet" target="_blank" rel="noopener">Telegram</a>
+      <a class="bm" href="https://raciel-vip.netlify.app/" target="_blank" rel="noopener">Website</a>
+    </div>
+  </div>
+</div>
+
+<!-- QRIS PAYMENT DIALOG -->
+<div id="pm" hidden role="dialog" aria-modal="true" aria-label="Pembayaran QRIS">
+  <div class="box">
+    <h3 id="pt">Bayar QRIS</h3>
+    <div id="pp"></div>
+    <div id="pmain">
+      <input id="pw" aria-label="Nomor WhatsApp kamu" type="tel" inputmode="numeric" placeholder="Nomor WhatsApp kamu, contoh 08123456789" autocomplete="tel">
+      <div id="qr" hidden></div>
+      <div id="pst" aria-live="polite"></div>
+      <div class="row">
+        <button id="pgo" class="btn p" type="button">Buat QRIS</button>
+        <a id="pwa" class="btn" href="#" target="_blank" rel="noopener" hidden>Chat admin</a>
+        <button id="psb" class="btn" type="button">Saya sudah bayar</button>
+        <button id="pcl" class="btn" type="button">Tutup</button>
+      </div>
+    </div>
+    <div id="pbkt" hidden>
+      <p class="pbn">Unggah screenshot bukti transfer, lalu kirim ke admin.</p>
+      <label id="pfl" class="btn" for="pfi">Pilih screenshot bukti</label>
+      <input id="pfi" type="file" accept="image/*" hidden>
+      <img id="ppv" alt="Pratinjau bukti transfer" hidden>
+      <div id="pbs" aria-live="polite"></div>
+      <div class="row">
+        <button id="pbsend" class="btn p" type="button">Kirim bukti ke admin</button>
+        <a id="pbl" class="btn" href="#" target="_blank" rel="noopener" hidden>Buka WhatsApp admin</a>
+        <button id="pbb" class="btn" type="button">Kembali</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NETLIFY IDENTITY AUTH DIALOG -->
+<div id="am" hidden role="dialog" aria-modal="true" aria-labelledby="amt" data-mode="login">
+  <div class="box" data-lenis-prevent>
+    <button id="amx" class="pf" type="button" aria-label="Tutup">✕</button>
+    <p class="amk">Raciel VIP</p>
+    <h3 id="amt">Masuk</h3>
+    <p id="amd"></p>
+    <div class="aacc">
+      <div id="auv" class="auv" aria-hidden="true"></div>
+      <div><b id="aun"></b><span id="aue"></span><small id="aup"></small></div>
+    </div>
+    <div class="agw">
+      <button id="agg" type="button">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        Lanjut dengan Google
+      </button>
+      <p id="agn" class="agn" hidden>Login Google belum diaktifkan admin. Pakai email dan password dulu.</p>
+      <div class="aor">atau pakai email</div>
+    </div>
+    <form id="af" novalidate>
+      <label class="f-n" for="an">Nama (opsional)<input id="an" type="text" autocomplete="name" maxlength="60" placeholder="Nama kamu"></label>
+      <label class="f-e" for="ae">Email<input id="ae" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="nama@gmail.com"></label>
+      <label class="f-p" for="ap">Password<span class="pw"><input id="ap" type="password" autocomplete="current-password" placeholder="Password"><button id="apv" type="button" aria-pressed="false" aria-controls="ap">Lihat</button></span></label>
+      <button type="button" class="alink afg" data-go="forgot">Lupa password?</button>
+      <button id="asb" class="btn p" type="submit">Masuk</button>
+    </form>
+    <p id="ams" role="status" aria-live="polite"></p>
+    <button id="alo" class="btn" type="button">Keluar</button>
+    <p class="asw sw-login">Belum punya akun? <button type="button" class="alink" data-go="signup">Daftar</button></p>
+    <p class="asw sw-signup">Sudah punya akun? <button type="button" class="alink" data-go="login">Masuk</button></p>
+    <p class="asw sw-forgot"><button type="button" class="alink" data-go="login">← Kembali ke Masuk</button></p>
+  </div>
+</div>
 <div id="atst" role="status" aria-live="polite" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),L=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-const M=(s,i,o)=>{if(s<=i[0])return o[0];for(let k=1;k<i.length;k++)if(s<=i[k])return L(o[k-1],o[k],(s-i[k-1])/(i[k]-i[k-1]));return o[o.length-1]};
-const rng=a=>()=>{a=a+0x6d2b79f5>>>0;let t=a;t=Math.imul(t^t>>>15,1|t);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296};
-const rd=rng(7),ST={A:"Kosong",O:"Terisi",D:"Nonaktif"};
-const SL=Array.from({length:50},(_,k)=>({n:k+1,t:k<15?"F":"P",s:rd()<.42?"O":"A"}));
-const STEPS=[
-{a:.1,b:.3,n:"01",t:"Masuk akun",side:"l",st:["Tap “Masuk” di pojok kanan atas.","Pakai Google, atau email dan password.","Akun dipakai untuk pairing bot dan React CH."]},
-{a:.3,b:.5,n:"02",t:"Pilih paket",side:"r",st:["Tap gerbang mana saja, atau buka Dashboard &gt; Paket &amp; harga.","Pilih Sewabot, Jadibot, Script, Panel, atau Title Panel. Harga mulai Rp4.000.","Bayar lewat QRIS. Nominal dikunci di server dan status dicek otomatis."]},
-{a:.5,b:.7,n:"03",t:"Pairing",side:"l",st:["Buka Dashboard &gt; Pairing bot.","Isi nomor WhatsApp, pilih Kode pairing atau Scan QR.","Di WhatsApp: Perangkat tertaut &gt; Tautkan perangkat, lalu masukin kode atau scan QR."]},
-{a:.7,b:.89,n:"04",t:"Bot hidup",side:"r",st:["Pairing tersambung otomatis, halaman langsung memberi tahu.","Kirim .menu ke bot di WhatsApp buat lihat semua fitur.","Admin mengaktifkan layananmu setelah pembayaran dikonfirmasi."]}];
-const sp=STEPS.map(x=>{const d=document.createElement("div");d.className="sp "+x.side;d.innerHTML=`<div class="panel"><div class="fx"><span class="dp big">${x.n}</span><h3 class="dp">${x.t}</h3></div><ol>${x.st.map((t,i)=>`<li><b class="dp">${i+1}.</b><span>${t}</span></li>`).join("")}</ol></div>`;document.body.appendChild(d);return d});
-const dots=SL.map(()=>{const i=document.createElement("i");$("#dots").appendChild(i);return i});
-const CH=[..."█▓▒░#@%&$/\\|<>?0123456789XZ"],pk=a=>a[Math.floor(Math.random()*a.length)];
-document.querySelectorAll(".sc").forEach(el=>{const t=el.textContent;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const lp=()=>setTimeout(()=>{let k=0;const n=4+Math.floor(Math.random()*5),f=()=>{if(k++<n){const s=[...t].map(c=>c===" "?c:Math.random()<.3?pk(CH):c).join("");el.textContent=s;el.dataset.text=s;setTimeout(f,55)}else{el.textContent=t;el.dataset.text=t;lp()}};f()},1400+Math.random()*2800);setTimeout(lp,700+Math.random()*1500)});
+/* ===== INTERACTIVE GRAPHIC NOVEL ENGINE (Nocturno-style Scrollytelling) ===== */
+(function(){
+  "use strict";
+  const $=s=>document.querySelector(s);
+  const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+  const L=(a,b,t)=>a+(b-a)*t;
 
-let AC,rg,muted=false,walking=false;
-function audio(){if(AC||muted)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=AC.createBufferSource();n.buffer=b;n.loop=true;const f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=1800;f.Q.value=.4;rg=AC.createGain();rg.gain.value=0;n.connect(f).connect(rg).connect(AC.destination);n.start();rg.gain.linearRampToValueAtTime(.16,AC.currentTime+1.5)}catch(e){}}
-["pointerdown","keydown","touchend"].forEach(e=>addEventListener(e,audio,{once:true,passive:true}));
-function thunk(){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(48,t+.14);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.18)}
-$("#bs").onclick=()=>{muted=!muted;if(!AC&&!muted)audio();if(rg)rg.gain.linearRampToValueAtTime(muted?0:.16,AC.currentTime+.3);$("#bs").textContent=muted?"✕":"♪"};
+  const SCENES=[
+    {id:"sc1",num:"01",lbl:"Segel Merah<br>Lihat Paket",a:0,b:.17},
+    {id:"sc2",num:"02",lbl:"Bulan Merah<br>1.400+ Fitur",a:.17,b:.34},
+    {id:"sc3",num:"03",lbl:"Lorong Pilar<br>Pilih Jalur",a:.34,b:.53},
+    {id:"sc4",num:"04",lbl:"Tiga Ramuan<br>Paket & Pairing",a:.53,b:.72},
+    {id:"sc5",num:"05",lbl:"Terjun Inti<br>Auto-Acc QRIS",a:.72,b:.86},
+    {id:"sc6",num:"06",lbl:"Portal VIP<br>Semua Akses",a:.86,b:1.01}
+  ];
+  const els=SCENES.map(s=>document.getElementById(s.id));
+  const dotsWrap=$("#dots");
+  const dots=SCENES.map((_,idx)=>{
+    const i=document.createElement("i");
+    i.style.pointerEvents="auto";
+    i.style.cursor="pointer";
+    i.title="Bab 0"+(idx+1);
+    i.onclick=()=>{
+      const mx=document.documentElement.scrollHeight-innerHeight;
+      window.scrollTo({top:mx*(SCENES[idx].a+.04),behavior:"smooth"});
+    };
+    dotsWrap.appendChild(i);
+    return i;
+  });
 
-const cv=$("#cv"),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new THREE.Scene();sc.background=new THREE.Color(0x0a0a0a);sc.fog=new THREE.FogExp2(0x0a0a0a,.013);
-const cam=new THREE.PerspectiveCamera(60,1,.1,400);
-sc.add(new THREE.AmbientLight(0x6a6c80,.9));const dl=new THREE.DirectionalLight(0x9aa6ff,.7);dl.position.set(-20,40,20);sc.add(dl);
-const path=new THREE.CatmullRomCurve3([[0,0,24],[0,0,-10],[6,1.5,-60],[14,4,-110],[10,8,-160],[-4,12,-210],[-14,16,-260],[-10,21,-310],[0,26,-360],[4,30,-405]].map(a=>new THREE.Vector3(...a)),false,"centripetal");path.arcLengthDivisions=1200;path.getLength();
-const side=(u)=>{const T=path.getTangentAt(u).normalize();return new THREE.Vector3(-T.z,0,T.x).normalize()};
-function rib(w,y,col){const N=500,v=[],ix=[];for(let i=0;i<=N;i++){const u=i/N,P=path.getPointAt(u),r=side(u);v.push(P.x-r.x*w,P.y+y,P.z-r.z*w,P.x+r.x*w,P.y+y,P.z+r.z*w);if(i<N){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:1,side:THREE.DoubleSide}))}
-sc.add(rib(14,-.15,0x0e0f12),rib(2.8,-.05,0x2a2b31));
-const tm=new THREE.MeshStandardMaterial({color:0x15171c,roughness:1,flatShading:true});
-for(let k=0;k<320;k++){const u=rd(),P=path.getPointAt(u),r=side(u),o=(rd()<.5?-1:1)*(8+rd()*28),h=6+rd()*16,c=new THREE.Mesh(new THREE.ConeGeometry(1.6+rd()*2,h,6),tm);c.position.set(P.x+r.x*o,P.y+h/2-2,P.z+r.z*o);sc.add(c)}
-const mR=new THREE.MeshStandardMaterial({color:0xd8202f,roughness:.7}),mR2=new THREE.MeshStandardMaterial({color:0x7a1018,roughness:.7}),mI=new THREE.MeshStandardMaterial({color:0x111111,roughness:.8});
-const bx=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
-const mG=new THREE.MeshStandardMaterial({color:0xc9a24a,roughness:.45,metalness:.4}),mT=new THREE.MeshStandardMaterial({color:0xa98a54,roughness:.6}),mRf=new THREE.MeshStandardMaterial({color:0x26362a,roughness:.9}),mB=new THREE.MeshStandardMaterial({color:0x0c0c0c,roughness:.8});
-const lc=document.createElement("canvas");lc.width=192;lc.height=32;{const g=lc.getContext("2d");g.fillStyle="#5a0d14";g.fillRect(0,0,192,32);g.strokeStyle="#c9a24a";g.lineWidth=3;for(let i=0;i<6;i++){g.beginPath();g.arc(16+i*32,16,10,0,7);g.stroke()}}
-const mL=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(lc),roughness:.7});
-const rf=x=>.9*Math.pow(Math.abs(x)/5,2.2),rs=new THREE.Shape();rs.moveTo(-5,rf(-5)+.38);for(let i=1;i<=24;i++){const x=-5+i*10/24;rs.lineTo(x,rf(x)+.38)}for(let i=24;i>=0;i--){const x=-5+i*10/24;rs.lineTo(x,rf(x))}
-const roofG=new THREE.ExtrudeGeometry(rs,{depth:2,bevelEnabled:false});roofG.translate(0,0,-1);
-const cy=(r,h,m,s)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r*(s||1),h,14),m);
-function lant(x,y,z,k,on,h){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.4*k,16,12),new THREE.MeshBasicMaterial({color:on?0xff5a2a:0x3a0c10}));b.scale.y=.85;g.add(b);const top=cy(.17*k,.1*k,mG);top.position.y=.36*k;const bot=top.clone();bot.position.y=-.36*k;const st=cy(.012,h,mG);st.position.y=.4*k+h/2;const ta=cy(.02,.4*k,mG);ta.position.y=-.6*k;g.add(top,bot,st,ta);if(on){const w=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false}));w.scale.set(3.2*k,3.2*k,1);g.add(w)}g.position.set(x,y,z);return g}
-const gc=document.createElement("canvas");gc.width=gc.height=64;{const g=gc.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,170,80,.9)");r.addColorStop(1,"rgba(255,106,61,0)");g.fillStyle=r;g.fillRect(0,0,64,64)}
-const gt=new THREE.CanvasTexture(gc);
-function lab(n){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");g.fillStyle="#2b1a08";g.font="84px Anton,Impact,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(String(n).padStart(2,"0"),64,70);const m=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,fog:false}));m.scale.set(1.3,1.3,1);return m}
-const gM=[];
-SL.forEach((s,k)=>{const u=(k+1.5)/53,P=path.getPointAt(u),T=path.getTangentAt(u).normalize(),g=new THREE.Group();g.position.copy(P);g.rotation.y=Math.atan2(T.x,T.z);const pm=s.t==="F"?mR:mR2;
-[-2.6,2.6].forEach(x=>{const p=cy(.27,6.3,pm,1.1);p.position.set(x,4.15,0);const q=bx(.95,1,.95,mB);q.position.set(x,.5,0);const z=cy(.2,2.2,pm);z.position.set(x*1.615,1.9,0);const zb=bx(.8,.8,.8,mB);zb.position.set(x*1.615,.4,0);const zc=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8),pm);zc.position.set(x*1.615,3.1,0);const zr=bx(1.6,.14,.14,pm);zr.position.set(x*1.31,2.2,0);g.add(p,q,z,zb,zc,zr);gM.push(p)});
-const a=bx(7,.3,.36,pm),b=bx(8,.5,.8,pm),pl=bx(2.4,.6,.14,mT),rfm=new THREE.Mesh(roofG,mRf);a.position.y=5.75;b.position.y=6.85;pl.position.y=5.35;rfm.position.y=7.3;[-1.85,1.85].forEach(x=>{const m=bx(1.2,.36,.14,mL);m.position.set(x,5.35,0);g.add(m)});g.add(a,b,pl,rfm);gM.push(a,b,pl);
-const on=s.s==="O";[-1,1].forEach(d=>{g.add(lant(d*3.45,4.1,0,1,on,.8),lant(d*3.2,3.2,0,.7,on,1.7))});
+  /* Interactive Crimson Ink Splash on Scene 1 */
+  const spCv=$("#splashCv"),spCx=spCv.getContext("2d");
+  let splashes=[];
+  function fitSplash(){
+    spCv.width=innerWidth;spCv.height=innerHeight;
+  }
+  addEventListener("resize",fitSplash);fitSplash();
+  function spawnSplash(x,y){
+    const parts=[];
+    for(let i=0;i<38;i++){
+      const ang=Math.random()*Math.PI*2,spd=4+Math.random()*22;
+      parts.push({x,y,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:8+Math.random()*34,col:i%4===0?"#090909":"#a50812"});
+    }
+    splashes.push({t:performance.now(),parts});
+  }
+  $("#orb1").addEventListener("click",e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    spawnSplash(r.left+r.width/2,r.top+r.height/2);
+    const mx=document.documentElement.scrollHeight-innerHeight;
+    setTimeout(()=>window.scrollTo({top:mx*0.21,behavior:"smooth"}),280);
+  });
 
-const t=lab(s.n);t.position.set(0,5.35,.14);t.scale.set(.95,.95,1);g.add(t);g.scale.setScalar(.85);gM.forEach(m=>{if(!m.userData.n)m.userData.n=s.n});sc.add(g)});
-{const P=path.getPointAt(1),T=path.getTangentAt(1).normalize(),g=new THREE.Group();g.position.set(P.x+T.x*14,P.y,P.z+T.z*14);g.rotation.y=Math.atan2(T.x,T.z);
-for(let i=0;i<4;i++){const w=9-i*1.6,b=bx(w,2.6,w*.7,i%2?mI:mR2);b.position.y=1.3+i*4.1;const r=bx(w+3,.5,w*.7+3,mI);r.position.y=2.9+i*4.1;g.add(b,r)}
-const dr=new THREE.Mesh(new THREE.PlaneGeometry(2,3),new THREE.MeshBasicMaterial({color:0xffa24d}));dr.position.set(0,1.5,-w0());g.add(dr);function w0(){return -3.2}dr.position.z=-3.2;dr.rotation.y=Math.PI;sc.add(g)}
-const SAM={H:6.4,dy:0};
-(function(){const H=SAM.H,g=new THREE.PlaneGeometry(H*.46875,H,1,24);g.translate(0,H/2,0);
-SAM.g=g;SAM.base=Float32Array.from(g.attributes.position.array);
-SAM.mat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,fog:false});
-SAM.mesh=new THREE.Mesh(g,SAM.mat);SAM.mesh.renderOrder=2;SAM.mesh.visible=false;
-SAM.disc=new THREE.Mesh(new THREE.CircleGeometry(H*.42,56),new THREE.MeshBasicMaterial({color:0xd8202f,transparent:true,opacity:0,depthWrite:false,fog:false}));SAM.disc.position.set(0,H*.56,-.9);SAM.disc.renderOrder=1;
-SAM.grp=new THREE.Group();SAM.grp.visible=false;SAM.grp.add(SAM.disc,SAM.mesh);sc.add(SAM.grp);
-const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=512;c.height=1092;c.getContext("2d").drawImage(im,0,0,512,1092);const t=new THREE.CanvasTexture(c);t.anisotropy=4;SAM.mat.map=t;SAM.mat.needsUpdate=true;SAM.mesh.visible=true};im.src="/samurai.svg"})();
-function fitSam(){if(!SAM.grp)return;const W=innerWidth,Hh=innerHeight,tc=new THREE.PerspectiveCamera(60,W/Hh,.1,400),p=.952,P=path.getPointAt(p),Q=path.getPointAt(Math.min(1,p+.015)),B=path.getPointAt(.985),gy=B.y-.04;
-tc.position.set(P.x,P.y+2.4,P.z);tc.lookAt(Q.x,Q.y+2.3,Q.z);tc.updateMatrixWorld();tc.updateProjectionMatrix();
-SAM.grp.position.set(B.x,gy,B.z);SAM.grp.rotation.y=Math.atan2(P.x-B.x,P.z-B.z);
-const py=y=>(1-new THREE.Vector3(B.x,gy+y,B.z).project(tc).y)/2*Hh,hd=$("#hd"),en=$("#end"),top=(hd?hd.getBoundingClientRect().bottom:0)+10,bot=en.offsetTop-12,free=Math.max(140,bot-top);
-let k=1;for(let i=0;i<4;i++){k*=free*.98/(py(0)-py(SAM.H*k));k=cl(k,.25,3)}
-SAM.grp.scale.setScalar(k);SAM.dy=py(0)-bot}
-function samFrame(now,s){const o=M(s,[.84,.9],[0,1]);SAM.grp.visible=o>.01;if(!SAM.grp.visible)return;SAM.mat.opacity=o;SAM.disc.material.opacity=.9*o;
-const t=now/1000,a=SAM.g.attributes.position,b=SAM.base,H=SAM.H;
-for(let i=0;i<a.count;i++){const y=b[i*3+1],h=cl(y/H,0,1);a.array[i*3]=b[i*3]+H*.022*Math.pow(h,1.5)*Math.sin(t*.9)+H*.008*h*Math.sin(t*1.9+1.3)+H*.08*h*(1-h)*(1-h)*Math.sin(t*2.6+y*1.3)}
-a.needsUpdate=true;SAM.disc.scale.setScalar(1+Math.sin(t*.8)*.012)}
-let lastS=0;
-function shiftView(s){const dy=SAM.dy*M(s,[.84,.95],[0,1]);if(Math.abs(dy)>.5)cam.setViewOffset(innerWidth,innerHeight,0,dy,innerWidth,innerHeight);else if(cam.view&&cam.view.enabled)cam.clearViewOffset();else cam.updateProjectionMatrix()}
-const RN=1400,rp=new Float32Array(RN*6),ro=Array.from({length:RN},()=>[(rd()-.5)*60,rd()*40-14,(rd()-.5)*60]),rg2=new THREE.BufferGeometry();rg2.setAttribute("position",new THREE.BufferAttribute(rp,3));sc.add(new THREE.LineSegments(rg2,new THREE.LineBasicMaterial({color:0x9aa0b4,transparent:true,opacity:.35,fog:false})));
+  /* Audio toggle */
+  const bgm=$("#bgm");
+  let muted=true;
+  $("#bs").onclick=()=>{
+    muted=!muted;
+    if(!muted){bgm.play().catch(()=>{});$("#bs").textContent="🔊"}
+    else{bgm.pause();$("#bs").textContent="♪"}
+  };
 
-let zoom=0,zs=0,sm=0,px=0,py=0,last=performance.now(),cur=0;
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;fitSam();shiftView(lastS)}addEventListener("resize",size);size();addEventListener("load",()=>{fitSam();shiftView(lastS)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitSam();shiftView(lastS)});
-const lv=(o,s,v)=>{o.style.opacity=s;if(v!==undefined)o.style.pointerEvents=v};
-function ui(s,r){const h=$("#hero");h.style.opacity=M(s,[0,.05,.085],[1,1,0]);h.style.transform=`translateY(${M(s,[0,.085],[0,-40])}px)`;
-const u=M(s,[0,.03],[1,0]);lv($("#ent"),u,u>.5?"auto":"none");
-STEPS.forEach((x,i)=>{const k=[x.a,x.a+.025,x.b-.025,x.b];sp[i].style.opacity=M(s,k,[0,1,1,0]);sp[i].style.transform=`translateY(${M(s,k,[36,0,0,-36])}px)`});
-const hv=M(s,[.07,.1,.9,.93],[0,1,1,0]);lv($("#hud"),hv,hv>.5?"auto":"none");
-const ev=M(s,[.9,.94],[0,1]),e=$("#end");e.style.opacity=ev;e.style.transform=`translateY(${M(s,[.9,.94],[36,0])}px)`;e.style.pointerEvents=ev>.5?"auto":"none";
-if(r!==cur||!$("#gb").dataset.i){cur=r;$("#gb").dataset.i=1;const x=SL[r];$("#gb").innerHTML=`<span class="dp">${String(r+1).padStart(2,"0")}</span><small>Gerbang<br>Lihat paket</small>`;dots.forEach((d,i)=>d.className=i===r?"c":"")}}
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const mx=document.documentElement.scrollHeight-innerHeight,s=mx>0?scrollY/mx:0;sm=L(sm,s,.1);const p=cl(sm*.952,0,1);
-const P=path.getPointAt(p),Q=path.getPointAt(Math.min(1,p+.015)),bob=walking?Math.sin(now/180)*.05:0;cam.position.set(P.x,P.y+2.4+bob,P.z);cam.lookAt(Q.x,Q.y+2.3+py*2,Q.z);cam.rotateY(-px*.14);
-zs=L(zs,zoom,.08);cam.fov=60-zs*16;lastS=s;shiftView(s);samFrame(now,s);
-for(let i=0;i<RN;i++){const o=ro[i];o[1]-=26*dt;if(o[1]<-14)o[1]+=40;const x=P.x+o[0],y=P.y+o[1]+2,z=P.z+o[2];rp.set([x,y,z,x-.05,y+.9,z-.05],i*6)}rg2.attributes.position.needsUpdate=true;
-ui(s,cl(Math.round(p*53-1.5),0,49));R.render(sc,cam);requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+  /* Auto-scroll walk */
+  let walking=false,wr=0,wl=0;
+  function stopW(){walking=false;cancelAnimationFrame(wr);$("#bw").textContent="▶"}
+  function startW(){
+    walking=true;$("#bw").textContent="❚❚";wl=performance.now();
+    const step=now=>{
+      if(!walking)return;
+      const dt=(now-wl)/1000;wl=now;
+      const mx=document.documentElement.scrollHeight-innerHeight;
+      window.scrollBy(0,mx/20*dt);
+      if(scrollY>=mx-2)return stopW();
+      wr=requestAnimationFrame(step);
+    };
+    wr=requestAnimationFrame(step);
+  }
+  window.stopW=stopW;
+  $("#bw").onclick=()=>walking?stopW():startW();
+  $("#btnStart").onclick=()=>startW();
+  ["wheel","touchmove","keydown"].forEach(ev=>addEventListener(ev,()=>walking&&stopW(),{passive:true}));
+  $("#gb").onclick=()=>{if(window.openOv)window.openOv("sh")};
 
-let wr=0,wl=0;function stopW(){walking=false;cancelAnimationFrame(wr);$("#bw").textContent="▶"}
-function startW(){walking=true;$("#bw").textContent="❚❚";wl=performance.now();const f=n=>{if(!walking)return;const dt=(n-wl)/1000;wl=n;const mx=document.documentElement.scrollHeight-innerHeight;scrollBy(0,mx/24*dt);if(scrollY>=mx-2)return stopW();wr=requestAnimationFrame(f)};wr=requestAnimationFrame(f)}
-$("#bw").onclick=()=>walking?stopW():startW();$(".be").onclick=()=>{audio();startW()};
-["wheel","touchmove","keydown"].forEach(e=>addEventListener(e,()=>walking&&stopW(),{passive:true}));
-$("#bz1").onclick=()=>zoom=Math.max(-1,zoom-.5);$("#bz2").onclick=()=>zoom=Math.min(1,zoom+.5);
-$("#gb").onclick=()=>{thunk();openOv("sh")};
-const rc=new THREE.Raycaster(),mv=new THREE.Vector2();rc.far=70;const tip=$("#tip");
-function pick(e){px=e.clientX/innerWidth-.5;py=.5-e.clientY/innerHeight;mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(mv,cam);return rc.intersectObjects(gM)[0]}
-cv.addEventListener("pointermove",e=>{const h=pick(e);if(h){const x=SL[h.object.userData.n-1];tip.style.display="block";tip.style.left=e.clientX+"px";tip.style.top=e.clientY+"px";tip.textContent=`Gerbang ${x.n} · tap untuk paket`;cv.style.cursor="pointer"}else{tip.style.display="none";cv.style.cursor=""}});
-cv.addEventListener("click",e=>{const h=pick(e);if(h){thunk();openOv("sh")}});
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  /* Pointer tracking for manga eyes & parallax */
+  let px=0,py=0;
+  addEventListener("pointermove",e=>{
+    px=(e.clientX/innerWidth)-.5;
+    py=(e.clientY/innerHeight)-.5;
+  },{passive:true});
+
+  let sm=0,curIdx=-1;
+  function loop(now){
+    const mx=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    const raw=cl(scrollY/mx,0,1);
+    sm=L(sm,raw,.14);
+
+    let active=SCENES.findIndex(s=>sm>=s.a&&sm<s.b);
+    if(active<0)active=SCENES.length-1;
+
+    if(active!==curIdx){
+      curIdx=active;
+      els.forEach((el,i)=>el.classList.toggle("active",i===active));
+      dots.forEach((d,i)=>d.className=i===active?"c":"");
+      $("#gbNum").textContent=SCENES[active].num;
+      $("#gbLbl").innerHTML=SCENES[active].lbl;
+    }
+
+    /* Hide start button once scrolling */
+    const ent=$("#ent");
+    ent.style.opacity=sm<.04?"1":"0";
+    ent.style.pointerEvents=sm<.04?"auto":"none";
+    const hud=$("#hud");
+    hud.style.opacity=sm>.88?"0":"1";
+    hud.style.pointerEvents=sm>.88?"none":"auto";
+
+    /* Scene-specific micro-animations */
+    if(active===0){
+      const loc=(sm-SCENES[0].a)/(SCENES[0].b-SCENES[0].a);
+      const hand=$("#sc1Hand");
+      if(hand)hand.setAttribute("transform",`translate(${-loc*95 + px*18},${-loc*35 + py*14})`);
+    }else if(active===1){
+      const loc=(sm-SCENES[1].a)/(SCENES[1].b-SCENES[1].a);
+      const fig=$("#sc2Fig"),moon=$("#sc2Moon");
+      if(fig)fig.setAttribute("transform",`translate(${px*16},${(0.5-loc)*40})`);
+      if(moon)moon.setAttribute("r",String(342+Math.sin(now/600)*6+loc*24));
+    }else if(active===2){
+      const loc=(sm-SCENES[2].a)/(SCENES[2].b-SCENES[2].a);
+      const ep=$("#sc3EyesPanel"),pup=$("#sc3Pupils"),wk=$("#sc3Walker");
+      const slideY=loc<.55?L(180,0,cl(loc/.35,0,1)):L(0,340,cl((loc-.55)/.4,0,1));
+      if(ep)ep.setAttribute("transform",`translate(0,${slideY})`);
+      if(pup)pup.setAttribute("transform",`translate(${px*22},${py*12})`);
+      if(wk)wk.setAttribute("transform",`translate(${px*-10},${L(60,-30,loc)}) scale(${L(1,.88,loc)})`);
+    }else if(active===3){
+      const ps=$("#pourStream");
+      if(ps)ps.setAttribute("stroke-width",String(12+Math.sin(now/120)*3));
+    }else if(active===4){
+      const loc=(sm-SCENES[4].a)/(SCENES[4].b-SCENES[4].a);
+      const fl=$("#sc5Faller");
+      if(fl)fl.setAttribute("transform",`translate(${720+px*35},${L(270,610,loc)}) rotate(${L(-14,18,loc)})`);
+    }
+
+    /* Render active splashes on Scene 1 */
+    if(splashes.length){
+      spCx.clearRect(0,0,spCv.width,spCv.height);
+      splashes=splashes.filter(sp=>{
+        const age=(now-sp.t)/700;
+        if(age>=1)return false;
+        spCx.globalAlpha=1-age*.85;
+        for(const p of sp.parts){
+          p.x+=p.vx*(1-age*.6);p.y+=p.vy*(1-age*.6)+1.2;
+          spCx.fillStyle=p.col;
+          spCx.beginPath();
+          spCx.arc(p.x,p.y,p.r*(1-age*.3),0,Math.PI*2);
+          spCx.fill();
+        }
+        return true;
+      });
+      spCx.globalAlpha=1;
+    }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
+<!-- CATALOG & PRICING (Exact match with netlify/lib/katalog.mjs) -->
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},WA="https://wa.me/6283177383862",rp=function(n){return"Rp"+n.toLocaleString("id-ID")};
-/* Harga harus sama dengan PRICE di netlify/functions/pay.mjs. */
 var S=[["Sewabot","Bot aktif di grup WhatsApp kamu selama masa sewa.",[["3 hari",5000],["7 hari",15000],["Permanen",40000,"Tidak perlu perpanjang"]]],
 ["Jadibot","Bot berjalan lewat nomor WhatsApp kamu sendiri.",[["1 hari",3000,"5 token"],["7 hari",15000,"35 token"],["30 hari",45000,"150 token"],["Permanen",40000,"Tanpa token, diproses admin"]]],
 ["Script","Source code bot untuk kamu jalankan sendiri. Full update mendapat pembaruan berikutnya.",[["No update",25000,"Versi saat dibeli"],["Full update",60000,"Dapat pembaruan"]]],
@@ -332,26 +1298,36 @@ function pick(x,label,price){if(sel)sel.setAttribute("aria-pressed","false");if(
 function clr(){if(sel)sel.setAttribute("aria-pressed","false");sel=null;isl.hidden=true;$("dbo").textContent="Paket dipilih: belum ada"}
 })();
 </script>
+
+<!-- OVERLAY & AUTH HOOKS -->
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},R=document.documentElement;
 function closeOv(){document.querySelectorAll(".ov.on").forEach(function(o){o.classList.remove("on")});R.classList.remove("mo")}
-function openOv(id){closeOv();try{stopW()}catch(e){}$(id).classList.add("on");R.classList.add("mo")}
+function openOv(id){closeOv();try{window.stopW&&window.stopW()}catch(e){}$(id).classList.add("on");R.classList.add("mo")}
 window.openOv=openOv;
 document.addEventListener("click",function(e){var o=e.target.closest("[data-open]");if(o){e.preventDefault();openOv(o.dataset.open);return}
  if(e.target.closest("[data-close]")||e.target.classList.contains("ov"))closeOv()});
 addEventListener("keydown",function(e){if(e.key==="Escape"&&$("pm").hidden&&$("am").hidden)closeOv()});
-$("ben").onclick=function(){if(window.RVAuth)RVAuth.open();else $("atst").hidden=false,$("atst").textContent="Sistem login belum siap. Muat ulang halaman."};
+function openAuth(){
+ if(window.RVAuth)window.RVAuth.open();
+ else{$("am").hidden=false;$("amt").textContent="Masuk Akun";$("amd").textContent="Aktifkan Netlify Identity saat deploy untuk login Google & Email."}
+}
+$("ben").onclick=openAuth;
+$("acc").onclick=function(){if(!window.RVAuth)openAuth()};
+$("amx").onclick=function(){if(!window.RVAuth)$("am").hidden=true};
 function who(u){$("dbu").textContent=u?"Masuk sebagai "+(u.email||u.name||"akun kamu"):"Belum masuk. Tap Masuk di pojok kanan atas."}
 document.addEventListener("rv-auth",function(e){who(e.detail)});
 $("bdash").addEventListener("click",function(){fetch("/.netlify/functions/akun",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(u){if(u)who(u)}).catch(function(){})});
 })();
 </script>
+
+<!-- QRIS & BUKTI TRANSFER -->
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},F="/.netlify/functions/pay",tm=0,item="",session=0;
 async function call(b){
- var response=await fetch(F,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).catch(function(){throw new Error("Tidak terhubung ke layanan pembayaran. Periksa koneksi.")});
+ var response=await fetch(F,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).catch(function(){throw new Error("Tidak terhubung ke layanan pembayaran. Deploy ke Netlify atau pesan via WA.")});
  var result=await response.json().catch(function(){return null});
  if(!response.ok||!result)throw new Error(result?.error||"Layanan pembayaran belum bisa memproses permintaan. Coba lagi nanti.");
  return result;
@@ -376,7 +1352,7 @@ $("pgo").onclick=function(){
    try{
     var r=await call({action:"check",token:d.token});
     if(current!==session)return;
-    if(r.paid){q.hidden=true;st("Lunas ✅ Pembayaran diterima dan dikonfirmasi otomatis."+(item==="Jadibot Permanen"?" Paket ini tanpa token: tekan tombol WhatsApp di bawah (admin 0831-7738-3862) untuk diproses.":r.token?" Token jadibot kamu: "+r.token+" (salin dan simpan, jangan dibagikan). Buka Dashboard > Pairing bot, isi token, lalu pairing.":" Admin segera memproses pesananmu."));
+    if(r.paid){q.hidden=true;st("Lunas ✅ Pembayaran diterima dan dikonfirmasi otomatis."+(item==="Jadibot Permanen"?" Paket ini tanpa token: tekan tombol WhatsApp di bawah (admin 0831-7738-3862) untuk diproses.":r.token?" Token jadibot kamu: "+r.token+" (salin dan simpan). Buka Dashboard > Pairing bot, isi token, lalu pairing.":" Admin segera memproses pesananmu."));
      var a=$("pwa");a.href="https://wa.me/6283177383862?text="+encodeURIComponent("Halo kak, saya sudah bayar: "+item+" (Rp"+d.total.toLocaleString("id-ID")+").");a.hidden=false;stop();return}
     if(r.expired||Date.now()>d.exp){expired();return}
     st(waiting);
@@ -391,7 +1367,6 @@ $("pgo").onclick=function(){
  }).catch(function(e){if(current===session)st(e.message)}).finally(function(){btn.disabled=false});
 };
 
-/* ===== Bukti transfer: pengiriman otomatis dengan opsi WhatsApp manual ===== */
 var WA_ADMIN="6283177383862",pf=null,pv=$("ppv");
 function clearProof(){
  pf=null;$("pfi").value="";
@@ -445,6 +1420,8 @@ $("pbsend").onclick=async function(){
 };
 })();
 </script>
+
+<!-- REACT CHANNEL -->
 <script>
 (function(){var g=function(i){return document.getElementById(i)},b=g("rcb"),s=g("rcs");
 b.onclick=async function(){var A=window.RVAuth;if(A&&A.ready)await A.ready;if(A&&!A.user){s.textContent="Masuk dulu untuk memakai React CH.";A.open("login","Masuk dulu untuk memakai React CH.");return}b.disabled=true;s.textContent="Mengirim...";
@@ -453,15 +1430,17 @@ try{
  var result=await response.json().catch(function(){return null});
  if(response.status===401&&window.RVAuth){window.RVAuth.open("login",result?.error||"Sesi habis. Masuk lagi untuk memakai React CH.")}
  s.textContent=response.ok&&result?.ok===true?"Reaksi terkirim ✅":result?.error||"Layanan reaksi belum bisa memproses permintaan. Coba lagi nanti.";
-}catch{s.textContent="Tidak terhubung ke layanan reaksi. Periksa koneksi dan coba lagi."}
+}catch{s.textContent="Tidak terhubung ke layanan reaksi. Pastikan sudah di-deploy di Netlify."}
 finally{b.disabled=false}}})();
 </script>
+
+<!-- PAIRING BOT -->
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},F="/.netlify/functions/pair",mode="code",tm=0,sess=0;
 function st(t){$("prs").textContent=t}
 async function call(b){
- var response=await fetch(F,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).catch(function(){throw new Error("Tidak terhubung ke layanan pairing. Periksa koneksi.")});
+ var response=await fetch(F,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}).catch(function(){throw new Error("Tidak terhubung ke layanan pairing. Pastikan sudah di-deploy di Netlify.")});
  var result=await response.json().catch(function(){return null});
  if(response.status===401&&window.RVAuth)window.RVAuth.open("login",result?.error||"Sesi habis. Masuk lagi untuk pairing bot.");
  if(!response.ok||!result)throw new Error(result?.error||"Layanan pairing belum bisa memproses permintaan. Coba lagi nanti.");
@@ -481,7 +1460,7 @@ function poll(id,exp,cur){tm=setTimeout(async function(){
  poll(id,exp,cur)},4000)}
 $("prg").onclick=async function(){
  var A=window.RVAuth;if(A&&A.ready)await A.ready;
- if(!A){st("Sistem login belum siap. Muat ulang halaman.");return}
+ if(!A){st("Login aktif setelah situs di-deploy ke Netlify Identity.");return}
  if(!A.user){st("Masuk dulu untuk pairing bot.");A.open("login","Masuk dulu untuk pairing bot.");return}
  var btn=$("prg"),cur=++sess;btn.disabled=true;st("Meminta kode...");
  try{
@@ -492,52 +1471,83 @@ $("prg").onclick=async function(){
   else if(/^data:image\/png;base64,/.test(d.qr||"")){var m=new Image();m.alt="QR pairing WhatsApp";m.width=220;m.src=d.qr;r.appendChild(m)}
   else throw new Error("Layanan pairing tidak mengirim kode yang bisa ditampilkan.");
   r.hidden=false;btn.hidden=true;$("prc").hidden=false;$("prn").disabled=true;
-  st(d.code?"Di WhatsApp: Perangkat tertaut > Tautkan perangkat > Tautkan dengan nomor telepon, lalu masukkan kode. Menunggu tersambung...":"Di WhatsApp: Perangkat tertaut > Tautkan perangkat, lalu scan QR. Menunggu tersambung...");
+  st(d.code?"Di WhatsApp: Perangkat tertaut > Tautkan perangkat > Tautkan dengan nomor telepon, lalu masukkan kode.":"Di WhatsApp: Perangkat tertaut > Tautkan perangkat, lalu scan QR.");
   poll(d.id,d.exp,cur);
  }catch(e){if(cur===sess){btn.disabled=false;st(e.message)}}
 };
 })();
 </script>
+
+<!-- OPENING INK SLASH (#bl) + MANGA DASHBOARD (#isi) CONTROLLER -->
 <script>
 (function(){"use strict";
-var cv=document.getElementById("bl");if(!cv)return;
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){cv.remove();return}
-var cx=cv.getContext("2d"),W=0,H=0,D=Math.min(devicePixelRatio||1,2),R=Math.random,T=Math.PI*2;
-function fit(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0)}
-function eo(t){t=t<0?0:t>1?1:t;return 1-Math.pow(1-t,4)}
-function blob(x,y,r,k){var n=72,sp=[],lo=[R()*T,R()*T,R()*T],i,a,rr,j,pts=[];
- for(i=0;i<9;i++)sp.push([R()*T,r*(.3+R()*.65),.05+R()*.07]);
- for(i=0;i<n;i++){a=i/n*T;rr=r*(1+.16*Math.sin(3*a+lo[0])+.1*Math.sin(5*a+lo[1])+.06*Math.sin(9*a+lo[2]));
-  for(j=0;j<sp.length;j++){var d=Math.atan2(Math.sin(a-sp[j][0]),Math.cos(a-sp[j][0]));rr+=sp[j][1]*Math.exp(-(d*d)/(sp[j][2]*sp[j][2]))}
-  pts.push([Math.cos(a)*rr*k,Math.sin(a)*rr*k])}
- cx.beginPath();for(i=0;i<n;i++){var q=pts[i];i?cx.lineTo(x+q[0],y+q[1]):cx.moveTo(x+q[0],y+q[1])}cx.closePath()}
-function mk(x,y,r){var o={x:x,y:y,r:r,t0:R()*120,dr:[],dp:[],i:0},i,a,m=r*.8;
- for(i=0;i<30;i++){a=R()*T;o.dr.push({a:a,d:r*(1.3+Math.pow(R(),.7)*2.6),s:2+Math.pow(R(),2.2)*r*.17,l:1+R()*1.6})}
- for(i=0;i<6;i++){a=.25+R()*(Math.PI-.5);o.dp.push({x:x+Math.cos(a)*m*.85,y:y+Math.sin(a)*m*.6,len:70+R()*Math.min(240,H*.3),w:3+R()*5,t0:380+R()*500,dur:2200+R()*1800})}
- return o}
-var S=[],t0=0,raf=0,ready=false;
-function build(){var m=Math.min(W,H),ax=-.05*W,ay=.16*H,bx=1.05*W,by=.84*H,ps=[.2,.46,.72,.9],i,u,r;S=[];
- for(i=0;i<ps.length;i++){u=ps[i];r=Math.min(105,m*(.07+R()*.05)*(i===1?1.2:1));S.push(mk(ax+(bx-ax)*u+(R()-.5)*20,ay+(by-ay)*u+(R()-.5)*20,r))}
- S.ax=ax;S.ay=ay;S.bx=bx;S.by=by}
-function draw(now){var t=now-t0,i,j,o,e,x,y,g;cx.clearRect(0,0,W,H);
- var sl=eo(t/200),fa=1-eo((t-160)/260);
- if(fa>0){var ex=S.ax+(S.bx-S.ax)*sl,ey=S.ay+(S.by-S.ay)*sl,nx=-(S.by-S.ay),ny=S.bx-S.ax,nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
-  cx.save();cx.globalAlpha=fa;cx.fillStyle="#d9d5ca";cx.shadowColor="#fff";cx.shadowBlur=18;cx.beginPath();
-  cx.moveTo(S.ax,S.ay);cx.lineTo((S.ax+ex)/2+nx*5,(S.ay+ey)/2+ny*5);cx.lineTo(ex,ey);cx.lineTo((S.ax+ex)/2-nx*5,(S.ay+ey)/2-ny*5);cx.closePath();cx.fill();cx.restore()}
- for(i=0;i<S.length;i++){o=S[i];e=eo((t-120-o.t0)/520);if(e<=0)continue;
-  cx.fillStyle="#b3101c";blob(o.x,o.y,o.r,e);cx.fill();
-  cx.fillStyle="#7d0a13";blob(o.x+o.r*.05,o.y+o.r*.06,o.r*.55,e);cx.fill();
-  cx.fillStyle="#b3101c";
-  for(j=0;j<o.dr.length;j++){g=o.dr[j];var f=eo((t-120-o.t0)/650);x=o.x+Math.cos(g.a)*g.d*f;y=o.y+Math.sin(g.a)*g.d*f;
-   cx.save();cx.translate(x,y);cx.rotate(g.a);cx.beginPath();cx.ellipse(0,0,g.s*g.l*(.6+.4*(1-f)+.4),g.s,0,0,T);cx.fill();cx.restore()}
-  for(j=0;j<o.dp.length;j++){g=o.dp[j];var q=eo((t-g.t0)/g.dur);if(q<=0)continue;var L=g.len*q;
-   cx.fillStyle="#b3101c";cx.fillRect(g.x-g.w/2,g.y,g.w,L);cx.beginPath();cx.arc(g.x,g.y+L,g.w*.78,0,T);cx.fill()}}
- if(t>3900&&cv.style.opacity!=="0")cv.style.opacity="0";
- if(t<5800)raf=requestAnimationFrame(draw);else cv.remove()}
-function go(){if(ready)return;ready=true;fit();build();t0=performance.now();raf=requestAnimationFrame(draw)}
-addEventListener("resize",function(){if(cv.isConnected&&ready){fit();build()}});
-if(document.readyState==="complete")setTimeout(go,350);else addEventListener("load",function(){setTimeout(go,350)});
+var cv=document.getElementById("bl");
+if(cv&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ var cx=cv.getContext("2d"),W=0,H=0,D=Math.min(devicePixelRatio||1,2),t0=performance.now();
+ function fit(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0)}
+ fit();addEventListener("resize",fit);
+ function draw(now){
+  var t=now-t0;cx.clearRect(0,0,W,H);
+  if(t<420){
+   var p=Math.min(1,t/220);
+   cx.save();cx.globalAlpha=1-Math.max(0,(t-180)/240);
+   cx.strokeStyle="#f5f2ea";cx.lineWidth=6;
+   cx.beginPath();cx.moveTo(0,H*.22);cx.lineTo(W*p,H*(.22+.58*p));cx.stroke();cx.restore();
+  }
+  if(t<1800)requestAnimationFrame(draw);else cv.remove();
+ }
+ requestAnimationFrame(draw);
+}else if(cv)cv.remove();
+
+var $=function(i){return document.getElementById(i)},isi=$("isi"),R=document.documentElement;
+var h='<i data-s="1">Pintu</i><i data-s="2">Cerita</i><i data-s="3">Isi</i>';
+$("stg").innerHTML=h;$("stg2").innerHTML=h;
+document.querySelectorAll(".stg i").forEach(function(el){el.onclick=function(){var s=+el.dataset.s;if(s===3)openIsi();else{if(!isi.hidden)closeIsi();var mx=R.scrollHeight-innerHeight;window.scrollTo({top:s===1?0:mx*.38,behavior:"smooth"})}}});
+function stage(n){document.querySelectorAll(".stg i").forEach(function(i){i.className=+i.dataset.s===n?"on":""})}
+function sc(){if(!isi.hidden)return;var m=R.scrollHeight-innerHeight,s=m>0?scrollY/m:0;stage(s<.12?1:2)}
+addEventListener("scroll",sc,{passive:true});sc();
+
+/* Draw stylized Yellow-Cloaked Traveler on #isw canvas (zero external dependency) */
+var wc=$("isw"),wx=wc.getContext("2d"),wr2=0,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function drawHeroCard(now){
+ var t=now/1000,w=wc.width,h=wc.height,sway=Math.sin(t*1.8)*8;
+ wx.clearRect(0,0,w,h);
+ wx.fillStyle="#090909";wx.beginPath();wx.arc(w/2,h*.38,142,0,Math.PI*2);wx.fill();
+ wx.fillStyle="#f5f2ea";wx.beginPath();wx.arc(w/2,h*.38,134,0,Math.PI*2);wx.fill();
+ wx.fillStyle="#d9141e";wx.beginPath();wx.arc(w/2,h*.38,118,0,Math.PI*2);wx.fill();
+ wx.fillStyle="#f4cf1a";wx.strokeStyle="#090909";wx.lineWidth=6;
+ wx.beginPath();
+ wx.moveTo(75+sway,h);wx.quadraticCurveTo(118,415,165,345);
+ wx.lineTo(235,345);wx.quadraticCurveTo(288,415,325+sway*1.2,h);wx.closePath();
+ wx.fill();wx.stroke();
+ for(var k=-2;k<=2;k++){wx.beginPath();wx.moveTo(200+k*16,355);wx.lineTo(200+k*32+sway,h);wx.lineWidth=2.5;wx.stroke()}
+ wx.fillStyle="#090909";
+ wx.beginPath();wx.ellipse(200,295,38,58,0,0,Math.PI*2);wx.fill();
+ if(!isi.hidden&&!rm)wr2=requestAnimationFrame(drawHeroCard);
+}
+drawHeroCard(performance.now());
+
+function openIsi(){
+ try{window.stopW&&window.stopW()}catch(e){}
+ isi.hidden=false;cancelAnimationFrame(wr2);requestAnimationFrame(drawHeroCard);
+ $("stg").hidden=true;stage(3);R.classList.add("imo");
+ requestAnimationFrame(function(){isi.classList.add("on");$("isb").focus({preventScroll:true})});
+}
+function closeIsi(){
+ isi.classList.remove("on");isi.hidden=true;$("stg").hidden=false;R.classList.remove("imo");sc();
+ $("bisi").focus({preventScroll:true});
+}
+$("bisi").onclick=openIsi;$("isb").onclick=closeIsi;
+addEventListener("keydown",function(e){if(e.key!=="Escape"||isi.hidden)return;if(document.querySelector(".ov.on")||!$("pm").hidden||!$("am").hidden)return;closeIsi()},true);
+function login(){$("ben").click()}$("ilg").onclick=login;$("ilg2").onclick=login;
+document.addEventListener("rv-auth",function(e){var u=e.detail;$("isu").textContent=u?"Masuk sebagai "+(u.email||u.name||"akun kamu"):"Belum masuk. Tap Login untuk memakai pairing dan React CH.";$("ilg").textContent=u?"Akun":"Login"});
+new MutationObserver(function(){$("iso").textContent=$("dbo").textContent}).observe($("dbo"),{childList:true,characterData:true,subtree:true});
+var gr=[].slice.call(document.querySelectorAll("#cat .grp"));
+document.querySelectorAll("[data-grp]").forEach(function(t){var g=gr.filter(function(x){return x.querySelector("h3").textContent===t.dataset.grp})[0];if(!g)return;var m=Infinity;
+ g.querySelectorAll(".opt b").forEach(function(b){var n=+(b.textContent.split("Rp")[1]||"").replace(/\./g,"");if(n&&n<m)m=n});
+ if(m<Infinity)t.querySelector("i").textContent="Rp"+m.toLocaleString("id-ID")});
 })();
 </script>
 <script type="module" src="/auth.js"></script>
-</body></html>
+</body>
+</html>
